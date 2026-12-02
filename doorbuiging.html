@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Doorbuiging | Verspaningsgids</title>
+  <title>Doorbuiging (Maatafwijking) | Verspaningsgids</title>
   <link rel="stylesheet" href="gids.css">
 </head>
 <body>
@@ -14,14 +14,98 @@
     <a href="bronnen.html">Modellen per meetopstelling</a>
   </div>
 </nav></header>
-<main class="wrap"><section class="hero detail"><p class="eyebrow">Kwaliteit · Doorbuiging</p><h1>Kan doorbuiging mijn maatafwijking verklaren?</h1><p class="intro">Inschatten hoeveel een frees en de machine elastisch meegeven onder radiale belasting. De uitkomst in µm kan naast de maattolerantie worden gezet.</p></section>
-<section class="reading"><h2>Toepassing bij draaien en frezen</h2>
-<dl class="sources">
-<div><dt>Draaien</dt><dd>Bij een kotterbaar kan een balkmodel bruikbaar zijn. Meet de uitsteek, bepaal de buigstijfheid van de baar en de kracht dwars op de baar. Bij een slanke as kan juist het werkstuk doorbuigen. Controleer de diameter op meerdere posities.</dd></div>
-<div><dt>Frezen</dt><dd>De uitwerking hieronder betreft een uitkragende frees. Gebruik de effectieve kerndiameter, uitsteek en radiale freesbelasting. Vergelijk de voorspelde uitwijking met de gemeten wandafwijking.</dd></div>
-</dl></section>
-<section class="lab" data-model="doorbuiging" aria-label="Vergelijk twee uitsteeklengtes">
-  <div class="lab-controls"><h2>Vergelijk twee uitsteeklengtes</h2><p>Dezelfde frees en radiale belasting. Vergelijk de voorspelling met de wandafwijking op een proefstuk.</p>
+<main class="wrap">
+  <header class="hero detail">
+    <ul class="model-tags" aria-label="Modelkenmerken" role="list">
+      <li class="tag">Kwaliteit, Materiaal &amp; Procesbewaking</li>
+      <li class="tag">Draaien en frezen</li>
+      <li class="tag">Maturiteitsniveau 1</li>
+    </ul>
+    <h1>Doorbuiging (Maatafwijking)</h1>
+    <p class="intro">Kan doorbuiging mijn maatafwijking verklaren?</p>
+  </header>
+
+  <section class="reading">
+    <h2>Waarom dit van belang is</h2>
+    <p>Dit voorbereidend mechanisch model berekent doorbuiging zonder live sensoren. Een voorspelling vóór de proefsnede toont of uitsteek en belasting de tolerantie in gevaar kunnen brengen.</p>
+  </section>
+
+  <section class="reading">
+    <h2>Toepassing bij draaien en frezen</h2>
+    <dl class="sources">
+      <div><dt>Draaien</dt><dd>Beoordeel radiale belasting en uitsteek van beitel of kotterbaar. Neem eventuele werkstukbuiging afzonderlijk mee wanneer het werkstuk slank is.</dd></div>
+      <div><dt>Frezen</dt><dd>Gebruik uitsteek en kerndiameter van de gemonteerde frees. Vergelijk de voorspelde radiale doorbuiging met de gemeten wandafwijking.</dd></div>
+    </dl>
+  </section>
+
+  <section class="reading">
+    <h2>Hoe aanpakken in de praktijk</h2>
+    <p>Bereken doorbuiging vooraf zonder live sensoren. Toets de kracht of de effectieve stijfheid met een aparte proef als de berekening dicht bij de tolerantie uitkomt.</p>
+
+    <h3>1. Volgens het model</h3>
+    <p>Het model combineert radiale kracht, gereedschapsgeometrie en stijfheid om de elastische verplaatsing te schatten.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Benodigd gegeven</th>
+          <th scope="col">Hoe meten of ophalen</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Radiale snijkracht F<sub>p</sub> (N)</strong></td>
+          <td>Schat met een gevalideerd krachtmodel uit K<sub>p</sub>/K<sub>c</sub> × F<sub>c</sub> en neem waar nodig de slijtagecorrectie mee. Toets met een afzonderlijke dynamometerproef.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per berekening of proef</td>
+          <td><strong>Niet-intrusief:</strong> rekenkundig. <strong>Beperkt intrusief:</strong> tijdelijke proefopstelling met dynamometer.</td>
+        </tr>
+        <tr>
+          <td><strong>Uitsteek L, kerndiameter d<sub>core</sub>, snijlengte en E-modulus</strong></td>
+          <td>Meet de geometrie aan het opgespannen gereedschap en haal de elasticiteitsmodulus uit de materiaalfiche voor bijvoorbeeld hardmetaal of HSS.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per gereedschapsopstelling</td>
+          <td><strong>Niet-intrusief:</strong> Meet bij stilstaande machine en raadpleeg de fiche.</td>
+        </tr>
+        <tr>
+          <td><strong>Machinestijfheid k<sub>stiffness</sub> en gemeten wandafwijking (µm)</strong></td>
+          <td>Meet het proefstuk manueel. Gebruik de maatmeting om de effectieve machinestijfheid via EMA te kalibreren.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per proefstuk</td>
+          <td><strong>Niet-intrusief:</strong> Meet het proefstuk buiten de machine.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>2. Praktische benadering</h3>
+    <p>Voor een eerste gereedschapskeuze kun je op basis van geometrie en referentiewaarden opties vergelijken.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Wat wil je benaderen?</th>
+          <th scope="col">Praktisch alternatief (proxy)</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Snelle risicoschatting</strong></td>
+          <td>Vergelijk L/D en de invloed van L³ met een referentiestijfheid en cataloguswaarde voor k<sub>c</sub>. Gebruik dit om opties te rangschikken. Stroom en trilling leveren op zichzelf geen radiale kracht.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per vergelijking</td>
+          <td><strong>Niet-intrusief:</strong> Rekenkundig, zonder live sensoren.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Vergelijk meetopstellingen: <a href="bronnen.html#box-doorbuiging">Sensorbox</a> · <a href="bronnen.html#box-cnc-doorbuiging">Sensorbox + machinedata</a> · <a href="bronnen.html#box-cnc-operator-doorbuiging">Sensorbox + machinedata + operatorfeedback</a>.</p>
+  </section>
+
+  <section class="reading">
+    <h2>Hoe het model werkt (in het kort)</h2>
+    <p>Radiale kracht F<sub>p</sub> + geometrie + stijfheid → Euler–Bernoulli-balkbuiging en elastisch meegeven van de machine → totale verplaatsing in µm. <strong>δ<sub>totaal</sub> ≈ F<sub>p</sub>L³/(3EI) + F<sub>p</sub>/k<sub>stiffness</sub></strong>. Een grote L/D-verhouding vergroot de gevoeligheid voor uitsteek.</p>
+    <h3>Kalibratielus</h3>
+    <p>Voer één of twee manuele maatmetingen op proefstukken in om de effectieve machinestijfheid k<sub>stiffness</sub> via EMA bij te stellen. Toets daarna op een apart stuk. Zorg dat je bij een aparte belastingproef de gereedschapsbuiging slechts één keer meetelt.</p>
+    <div role="region" class="lab" data-model="doorbuiging" aria-label="Vergelijk twee uitsteeklengtes">
+  <div class="lab-controls"><h3>Vergelijk twee uitsteeklengtes</h3><p>Dezelfde frees en radiale belasting. Vergelijk de voorspelling met de wandafwijking op een proefstuk.</p>
     <form><label for="v0">Eerste uitsteek (mm)</label>
 <input type="number" id="v0" value="50" min="1" max="300" step="any" required>
 <label for="v1">Tweede uitsteek (mm)</label>
@@ -29,26 +113,38 @@
     <output class="trial-result" aria-live="polite"></output>
   </div>
   <figure><canvas aria-label="Grafiek van het rekenvoorbeeld" role="img"></canvas><figcaption></figcaption></figure>
-</section>
-<script defer src="proeven.js"></script>
-<section class="reading"><h2>Welke gegevens heb je nodig?</h2><p><strong>Invoer.</strong> Meet radiale kracht Fp in N met een dynamometer of schat die uit referentiesnijkracht, radiale krachtverhouding en een eventuele VB-correctie. Leg de herkomst vast: een vermogensmeter levert via snijsnelheid eerst een tangentiële kracht. Uitsteek en kerndiameter in mm komen uit een meting aan de gemonteerde frees of de gereedschapsfiche. Elasticiteitsmodulus komt uit materiaalgegevens. Bepaal de machine-/houderstijfheid in N/mm uit een bekende belasting en gemeten verplaatsing, of markeer de referentiewaarde als aanname.</p>
-    <h3>Wat kan jouw meetopstelling?</h3>
-    <dl class="sources">
-      <div><dt>Sensorbox <span class="model-status missing">Niet mogelijk</span></dt><dd>Trilling en stroom leveren geen radiale kracht of gereedschapsgeometrie. Een doorbuiging in µm is hiermee niet te bepalen. <a href="bronnen.html#box-doorbuiging" aria-label="Bekijk deze meetopstelling: Sensorbox">Bekijk deze meetopstelling</a></dd></div>
-      <div><dt>Sensorbox + machinedata <span class="model-status estimate">Schatting</span></dt><dd>Een schatting vraagt een radiale kracht of een getoetst krachtmodel, plus uitsteek, geometrie en stijfheid. Spilbelasting alleen volstaat niet. <a href="bronnen.html#box-cnc-doorbuiging" aria-label="Bekijk deze meetopstelling: Sensorbox + machinedata">Bekijk deze meetopstelling</a></dd></div>
-      <div><dt>Sensorbox + machinedata + operatorfeedback <span class="model-status estimate">Schatting</span></dt><dd>Combineer kracht, uitsteek, geometrie en stijfheid. Toets de voorspelling met een maatmeting. Ook met operatorfeedback blijft een geschikte krachtbron of een getoetst krachtmodel nodig. <a href="bronnen.html#box-cnc-operator-doorbuiging" aria-label="Bekijk deze meetopstelling: Sensorbox + machinedata + operatorfeedback">Bekijk deze meetopstelling</a></dd></div>
-    </dl>
+</div>
   </section>
-<section class="reading"><h2>Wat voegt meten op je eigen machine toe?</h2><p>Een belastingproef maakt de stijfheid van de eigen opspanning meetbaar. Stel dat een radiale proefkracht van 100 N een verplaatsing van 5 µm geeft. De effectieve stijfheid tussen de gekozen meetpunten is dan 100 / 0,005 = <strong>20.000 N/mm</strong>. Wat je mag invullen in het model hangt af van waar je meet.</p></section>
-<section class="reading"><h2>Hoe aanpakken in de praktijk?</h2><ol><li>Leg gereedschap, uitsteek, opspanning, krachtrichting en meetpunten vast. Meet bij een stilstaande opstelling met een gekende proefkracht en een verplaatsingsmeter.</li><li>Herhaal bij enkele belastingen en na ontlasten. Bepaal de stijfheid uit de helling van kracht tegen verplaatsing. Omvat de meting ook het buigende gereedschap, dan zit die bijdrage al in de gemeten totale vervorming.</li><li>Voorspel de verplaatsing bij een afzonderlijke belasting en vergelijk met de meetklok in µm. Toets vervolgens op een proefstuk of richting en grootte van de voorspelde maatfout overeenkomen met de maatcontrole.</li></ol></section>
-<section class="reading">
-  <details><summary>Formule en toepassingsgrenzen</summary>
-    <p><strong>δ = F × L³ / (3 × E × I)</strong></p>
-    <p>Voor een ingeklemde ronde balk met een radiale puntlast aan het uiteinde is F de kracht in N, L de vrije lengte in mm, E de elasticiteitsmodulus in N/mm² en I = π × d⁴ / 64 het oppervlaktetraagheidsmoment in mm⁴. Gebruik voor d de effectieve kerndiameter. De uitkomst is in mm. Vermenigvuldig met 1000 voor µm.</p>
-    <p>Voor een apart gekarakteriseerde machinebijdrage geldt δ = F / k. Bij 100 N en 20.000 N/mm is dat 0,005 mm of 5 µm. Tel de balkbijdrage alleen op als de gemeten stijfheid k die vervorming uitsluit.</p>
-  </details>
-</section>
-<p><a href="index.html">Terug naar alle modellen</a></p></main>
-<footer class="wrap">COOCK+ · VIVES en Sirris</footer>
+
+  <section class="reading">
+    <h2>Wat doe je met het resultaat?</h2>
+    <ul>
+      <li>Als voorspelde doorbuiging de tolerantie benadert, verkort uitsteek, kies een grotere kern of beperk radiale belasting en toets op een proefstuk.</li>
+      <li>Als het model de gemeten maatfout systematisch onderschat, controleer opspanning, krachtrichting en stijfheid vóór je kalibreert.</li>
+    </ul>
+  </section>
+</main>
+<script defer src="proeven.js"></script>
+<footer class="wrap project-footer">
+  <div>
+    <p>COOCK+ · 4.0 Maturiteitsversnelling</p>
+    <div class="project-logos">
+      <a href="https://www.vives.be/nl/onderzoek/mechatronics-predictive-ai-digital-shift/40-maturiteitsversnelling">
+        <img src="assets/vives.png" alt="Hogeschool VIVES" width="160" height="90" loading="lazy">
+      </a>
+      <a href="https://www.sirris.be/en">
+        <img src="assets/sirris.svg" alt="Sirris" width="140" height="27" loading="lazy">
+      </a>
+    </div>
+  </div>
+  <div>
+    <p>Met steun van</p>
+    <div class="project-logos">
+      <a href="https://www.vlaio.be/nl">
+        <img src="assets/vlaio.png" alt="VLAIO" width="144" height="56" loading="lazy">
+      </a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

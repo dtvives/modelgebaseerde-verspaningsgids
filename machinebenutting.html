@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Machinebenutting en OEE | Verspaningsgids</title>
+  <title>Machinebenutting &amp; OEE | Verspaningsgids</title>
   <link rel="stylesheet" href="gids.css">
 </head>
 <body>
@@ -14,14 +14,104 @@
     <a href="bronnen.html">Modellen per meetopstelling</a>
   </div>
 </nav></header>
-<main class="wrap"><section class="hero detail"><p class="eyebrow">Productie · Machinebenutting en OEE</p><h1>Waar gaat productietijd verloren?</h1><p class="intro">Zicht krijgen op geplande tijd, draaiende spil, werkelijke snijtijd en productkwaliteit. Begin met een tijdlijn. Voeg percentages pas toe wanneer teller en noemer bekend zijn.</p></section>
-<section class="reading"><h2>Toepassing bij draaien en frezen</h2>
-<dl class="sources">
-<div><dt>Draaien</dt><dd>Label bijvoorbeeld laden, spil aan, draaien in snede en wachten. Controleer met de operator welke programmafasen werkelijk materiaal afnemen.</dd></div>
-<div><dt>Frezen</dt><dd>Onderscheid snijden, ijlgang, gereedschapswissel en palletwissel. De spil kan ook tussen twee sneden draaien. Gebruik bij meerdere stukken per opspanning het werkelijke stukaantal.</dd></div>
-</dl></section>
-<section class="lab" data-model="machinebenutting" aria-label="Welke minuten tellen als snijtijd?">
-  <div class="lab-controls"><h2>Welke minuten tellen als snijtijd?</h2><p>Een fictief uur bestaat uit 42 minuten bevestigd snijden, een blok van 6 minuten met draaiende spil en 12 minuten stilstand. Beoordeel het blok van 6 minuten.</p>
+<main class="wrap">
+  <header class="hero detail">
+    <ul class="model-tags" aria-label="Modelkenmerken" role="list">
+      <li class="tag">Kracht, Vermogen &amp; Efficiëntie</li>
+      <li class="tag">Draaien en frezen</li>
+      <li class="tag">Maturiteitsniveau 2–3</li>
+    </ul>
+    <h1>Machinebenutting &amp; OEE</h1>
+    <p class="intro">Waar gaat mijn productietijd verloren?</p>
+  </header>
+
+  <section class="reading">
+    <h2>Waarom dit van belang is</h2>
+    <p>Een tijdlijn toont waar de machine stilstaat, in lucht draait of snijdt. Daarmee kan werkvoorbereiding het grootste tijdverlies aanpakken. OEE verbindt beschikbaarheid, prestatie en kwaliteit.</p>
+  </section>
+
+  <section class="reading">
+    <h2>Toepassing bij draaien en frezen</h2>
+    <dl class="sources">
+      <div><dt>Draaien</dt><dd>Controleer de leegloop bij vergelijkbaar toerental en scheid sneden van aanloop, terugloop en laden.</dd></div>
+      <div><dt>Frezen</dt><dd>Controleer luchtbewegingen tussen freesbanen en gereedschapswissels. Vergelijk werkelijke voeding met de nominale voeding van die fase.</dd></div>
+    </dl>
+  </section>
+
+  <section class="reading">
+    <h2>Hoe aanpakken in de praktijk</h2>
+    <p>Gebruik CNC- en vermogensdata voor een automatische tijdlijn. Met een stroommeting of dienstlogboek kun je starten zonder vaste installatie.</p>
+
+    <h3>1. Volgens het model</h3>
+    <p>De volledige opstelling onderscheidt machinetoestanden en levert gegevens voor beschikbaarheid, prestatie en kwaliteit.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Benodigd gegeven</th>
+          <th scope="col">Hoe meten of ophalen</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Actief vermogen P<sub>c</sub> en leegloop P<sub>c,0</sub> (W)</strong></td>
+          <td>Lees een gevalideerd CNC-signaal uit of gebruik een driefasenvermogens&shy;transducer. Bij draaiende spil onderscheidt P<sub>c</sub> &gt; 1,15 × P<sub>c,0</sub> snijden van luchtsnijden.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>1 Hz</td>
+          <td><strong>Niet-intrusief:</strong> CNC-uitlezing. <strong>Beperkt intrusief:</strong> installatie in de elektrische kast door een bevoegd elektricien.</td>
+        </tr>
+        <tr>
+          <td><strong>Werkelijk toerental en voeding</strong></td>
+          <td>Lees beide uit de CNC. Bij n ≤ 100 omw/min telt het model geen spiltijd. Vergelijk werkelijke met nominale voeding voor de voedingsratio.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>1 Hz</td>
+          <td><strong>Niet-intrusief:</strong> Lees bestaande CNC-signalen uit.</td>
+        </tr>
+        <tr>
+          <td><strong>Geplande tijd, ideale cyclustijd en goed/afkeur</strong></td>
+          <td>Gebruik productieplanning, werkvoorbereiding en kwaliteitsregistratie over dezelfde dienst of order.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per dienst of order</td>
+          <td><strong>Niet-intrusief:</strong> Combineer bestaande registraties.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>2. Praktische benadering</h3>
+    <p>Met alleen stroom kun je activiteit en snijtijd schatten. Voor OEE op dienstniveau kun je productiegegevens manueel verzamelen.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Wat wil je benaderen?</th>
+          <th scope="col">Praktisch alternatief (proxy)</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Activiteit en geschatte snijtijd</strong></td>
+          <td>Log fasestroom met opklikbare stroomtangen (A). Stel de drempel in op gelabelde cycli en controleer verwarring met hulpverbruik zoals koelpompen. De stroommeting levert geen voedingsratio.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>1 Hz</td>
+          <td><strong>Niet-intrusief:</strong> Tijdelijk en zonder aanpassing aan de bedrading. Laat plaatsing in de kast uitvoeren door een bevoegd elektricien.</td>
+        </tr>
+        <tr>
+          <td><strong>OEE op dienstniveau</strong></td>
+          <td>Noteer stilstand en oorzaken, gebruik de ideale cyclustijd en tel goede en afgekeurde stukken in een dienstlogboek. Je krijgt geen automatische tijdlijn per programmastap.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per dienst</td>
+          <td><strong>Niet-intrusief:</strong> Registreer de gegevens manueel.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Vergelijk meetopstellingen: <a href="bronnen.html#box-machinebenutting">Sensorbox</a> · <a href="bronnen.html#box-cnc-machinebenutting">Sensorbox + machinedata</a> · <a href="bronnen.html#box-cnc-operator-machinebenutting">Sensorbox + machinedata + operatorfeedback</a>.</p>
+  </section>
+
+  <section class="reading">
+    <h2>Hoe het model werkt (in het kort)</h2>
+    <p>Actief vermogen + toerental + productiegegevens → toestandstijden en OEE. Bij <strong>n &gt; 100 omw/min</strong> geldt een sample als snijden wanneer <strong>P<sub>c</sub> &gt; 1,15 × P<sub>c,0</sub></strong>. Op of onder die vermogensdrempel telt een draaiende spil als luchtsnijden. Bij n ≤ 100 telt ze als stilstaand voor deze indeling. OEE = beschikbaarheid × prestatie × kwaliteit.</p>
+    <h3>Kalibratielus</h3>
+    <p>De Python-module leert de drempel niet via EMA of RLS. Controleer de indeling met gelabelde vensters voor stilstand, luchtsnijden en snijden, en toets op een andere dienst.</p>
+    <div role="region" class="lab" data-model="machinebenutting" aria-label="Welke minuten tellen als snijtijd?">
+  <div class="lab-controls"><h3>Welke minuten tellen als snijtijd?</h3><p>Een fictief uur bestaat uit 42 minuten bevestigd snijden, een blok van 6 minuten met draaiende spil en 12 minuten stilstand. Beoordeel het blok van 6 minuten.</p>
     <form><label for="v0">Classificatie volgens de operator</label>
 <select id="v0"><option>Snijden</option><option>Spoelen</option></select></form>
     <output class="trial-result" aria-live="polite"></output>
@@ -33,26 +123,39 @@
     </div>
   </div>
   <figure><canvas aria-label="Grafiek van het rekenvoorbeeld" role="img"></canvas><figcaption></figcaption></figure>
-</section>
-<script defer src="proeven.js"></script>
-<section class="reading"><h2>Welke gegevens heb je nodig?</h2><p><strong>Invoer.</strong> Automatisch uit de CNC: cyclus, spiltoerental, programma, werkelijke voeding en tijdstempels. Voor detectie van snijden gebruikt het Python-model toerental en vermogen ten opzichte van nullast. Een stroomtang of trillingssensor kan met bedrijfslabels een activiteitsproxy leveren. Planning, nominale voeding of ideale cyclustijd komen uit werkvoorbereiding. Goede, afgekeurde en eventueel herwerkte stukken komen uit de kwaliteitsregistratie of van de operator.</p>
-    <h3>Wat kan jouw meetopstelling?</h3>
-    <dl class="sources">
-      <div><dt>Sensorbox <span class="model-status estimate">Schatting</span></dt><dd>Uit de stroom schat je hoe lang de machine actief is. Hulpverbruik kan meetellen. Voor OEE ontbreken onder meer productieaantallen. <a href="bronnen.html#box-machinebenutting" aria-label="Bekijk deze meetopstelling: Sensorbox">Bekijk deze meetopstelling</a></dd></div>
-      <div><dt>Sensorbox + machinedata <span class="model-status direct">Direct bruikbaar</span></dt><dd>Met CNC-toestanden en cyclusgrenzen tel je draai- en stilstandtijd. De stroom helpt snijtijd te schatten. Volledige OEE vraagt ook planning, ideale cyclustijd en goede aantallen. <a href="bronnen.html#box-cnc-machinebenutting" aria-label="Bekijk deze meetopstelling: Sensorbox + machinedata">Bekijk deze meetopstelling</a></dd></div>
-      <div><dt>Sensorbox + machinedata + operatorfeedback <span class="model-status direct">Direct bruikbaar</span></dt><dd>De CNC levert toestandstijden. Met geplande productietijd, ideale cyclustijd en aantallen goed en afgekeurd kan de operator de OEE vervolledigen. <a href="bronnen.html#box-cnc-operator-machinebenutting" aria-label="Bekijk deze meetopstelling: Sensorbox + machinedata + operatorfeedback">Bekijk deze meetopstelling</a></dd></div>
-    </dl>
+</div>
   </section>
-<section class="reading"><h2>Wat voegt meten op je eigen machine toe?</h2><p>Een operator kan een stroom- of trillingsplateau herkennen als bijvoorbeeld werken, spoelen of wachten. Stel dat de detectie in een uur 48 minuten als snijden telt. Uit het programmalog blijkt dat zes van die minuten spoelen waren. Als de overige intervallen juist zijn, daalt het geschatte aandeel snijtijd van 80% naar <strong>70%</strong>.</p></section>
-<section class="reading"><h2>Hoe aanpakken in de praktijk?</h2><ol><li>Spreek af welke tijden meetellen. Kies een dienst en registreer geplande tijd, CNC-toestand, programma en operatorlabels op dezelfde klok.</li><li>Vergelijk de automatisch herkende toestanden per interval met die labels. Pas regels aan op een eerste dienst. Leg voor volledige OEE ook de prestatieformule, de aantallen goed/afkeur en hun herkomst vast.</li><li>Gebruik een andere dienst als toets. Vergelijk minuten per toestand, controleer de stukaantallen met de kwaliteitsregistratie en herbereken elke OEE-component. Rapporteer onbekende tijd of ontbrekende kwaliteitsgegevens apart.</li></ol></section>
-<section class="reading">
-  <details><summary>Formule en toepassingsgrenzen</summary>
-    <p><strong>OEE = beschikbaarheid × prestatie × kwaliteit</strong></p>
-    <p>Reken met fracties en zet de uitkomst om naar procent. In de projectvariant is beschikbaarheid de spiltijd gedeeld door de geplande tijd. Prestatie wordt benaderd door (snijtijd / spiltijd) × (werkelijke / nominale voeding). Bij klassieke OEE steunt prestatie op ideale cyclustijd en geproduceerde aantallen. Leg de gekozen definitie vast.</p>
-    <p>Kwaliteit = goede stukken / totaal geproduceerde stukken bij volledige kwaliteitsregistratie. Bij 0,90 beschikbaarheid, 0,80 prestatie en 0,95 kwaliteit is OEE 68,4%. Bij onbekende kwaliteit of een nulnoemer blijft de totaalscore open.</p>
-  </details>
-</section>
-<p><a href="index.html">Terug naar alle modellen</a></p></main>
-<footer class="wrap">COOCK+ · VIVES en Sirris</footer>
+
+  <section class="reading">
+    <h2>Wat doe je met het resultaat?</h2>
+    <ul>
+      <li>Als het geschatte aandeel luchtsnijden hoog is, vergelijk de tijdlijn met het CNC-programma en beoordeel aan- en uitloopbanen.</li>
+      <li>Als een actief interval volgens de operator spoelen is, gebruik die labels om de proxy opnieuw te ijken.</li>
+      <li>Als kwaliteitstellingen ontbreken, rapporteer de toestandstijden en laat het volledige OEE-cijfer open.</li>
+    </ul>
+  </section>
+</main>
+<script defer src="proeven.js"></script>
+<footer class="wrap project-footer">
+  <div>
+    <p>COOCK+ · 4.0 Maturiteitsversnelling</p>
+    <div class="project-logos">
+      <a href="https://www.vives.be/nl/onderzoek/mechatronics-predictive-ai-digital-shift/40-maturiteitsversnelling">
+        <img src="assets/vives.png" alt="Hogeschool VIVES" width="160" height="90" loading="lazy">
+      </a>
+      <a href="https://www.sirris.be/en">
+        <img src="assets/sirris.svg" alt="Sirris" width="140" height="27" loading="lazy">
+      </a>
+    </div>
+  </div>
+  <div>
+    <p>Met steun van</p>
+    <div class="project-logos">
+      <a href="https://www.vlaio.be/nl">
+        <img src="assets/vlaio.png" alt="VLAIO" width="144" height="56" loading="lazy">
+      </a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

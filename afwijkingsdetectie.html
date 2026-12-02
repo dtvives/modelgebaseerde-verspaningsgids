@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Afwijkingsdetectie | Verspaningsgids</title>
+  <title>Afwijkingsdetectie (Anomalieën) | Verspaningsgids</title>
   <link rel="stylesheet" href="gids.css">
 </head>
 <body>
@@ -14,14 +14,99 @@
     <a href="bronnen.html">Modellen per meetopstelling</a>
   </div>
 </nav></header>
-<main class="wrap"><section class="hero detail"><p class="eyebrow">Procesbewaking · Afwijkingsdetectie</p><h1>Welke cyclus wijkt af van normaal?</h1><p class="intro">Verdachte intervallen selecteren om gericht terug te kijken. De gebruiker moet kunnen zien <em>welk kanaal</em>, <em>wanneer</em> en <em>ten opzichte van welke referentie</em> afweek.</p></section>
-<section class="reading"><h2>Toepassing bij draaien en frezen</h2>
-<dl class="sources">
-<div><dt>Draaien</dt><dd>Bouw een referentie op voor één programmastap met dezelfde draaiplaat en vergelijkbare werkstukdiameter. Houd ruwen, nadraaien en gereedschapswissel apart.</dd></div>
-<div><dt>Frezen</dt><dd>Vergelijk dezelfde freesbaan, gereedschaps-ID en ingreep. Label aanlopen, hoeken en ijlgangen zodat normale belastingssprongen herkenbaar blijven.</dd></div>
-</dl></section>
-<section class="lab" data-model="afwijkingsdetectie" aria-label="Vergelijk een cyclus met de referentie">
-  <div class="lab-controls"><h2>Vergelijk een cyclus met de referentie</h2><p>De fictieve referentie voor dezelfde programmafase is 2,0 kW met een standaardafwijking van 0,1 kW. Vergelijk twee cycli van elk vijf opeenvolgende meetpunten.</p>
+<main class="wrap">
+  <header class="hero detail">
+    <ul class="model-tags" aria-label="Modelkenmerken" role="list">
+      <li class="tag">Kwaliteit, Materiaal &amp; Procesbewaking</li>
+      <li class="tag">Draaien en frezen</li>
+      <li class="tag">Maturiteitsniveau 2–3</li>
+    </ul>
+    <h1>Afwijkingsdetectie (Anomalieën)</h1>
+    <p class="intro">Welke cyclus wijkt af van normaal?</p>
+  </header>
+
+  <section class="reading">
+    <h2>Waarom dit van belang is</h2>
+    <p>De bewakingslaag volgt alle actieve, ondersteunde kanalen en toont waar een proces verandert. De operator kan zo de verdachte fase en het bijbehorende stuk gericht terugzoeken.</p>
+  </section>
+
+  <section class="reading">
+    <h2>Toepassing bij draaien en frezen</h2>
+    <dl class="sources">
+      <div><dt>Draaien</dt><dd>Vergelijk dezelfde diameterzone of programmastap zodat aanloop en veranderende snijsnelheid de referentie niet vertekenen.</dd></div>
+      <div><dt>Frezen</dt><dd>Vergelijk dezelfde baanfase en ingreep. Label normale sprongen bij in- en uittrede en bij gereedschapswissels.</dd></div>
+    </dl>
+  </section>
+
+  <section class="reading">
+    <h2>Hoe aanpakken in de praktijk</h2>
+    <p>Koppel sensoren en CNC-data om afwijkingen aan de juiste programmafase te koppelen. Met één tijdelijk geplaatst meetkanaal kun je beginnen bij herhalend werk.</p>
+
+    <h3>1. Volgens het model</h3>
+    <p>De volledige opstelling combineert beschikbare signalen en modeluitkomsten tot een melding per kanaal.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Benodigd gegeven</th>
+          <th scope="col">Hoe meten of ophalen</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Gesynchroniseerde kanalen en modeluitkomsten</strong></td>
+          <td>Lever actief vermogen in W, acceleratie-RMS, AE-RMS of modeluitkomsten zoals R<sub>a</sub> en SI<sub>P</sub> met gelijke tijdstempels. De breukheuristiek signaleert vermogen onder 60% van het voortschrijdend gemiddelde zodra dat gemiddelde boven 300 W ligt en het kanaal is opgewarmd.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>1 Hz voor modelupdates, ruwe sensordata volgens meetband</td>
+          <td><strong>Niet-intrusief:</strong> hergebruik beschikbare signalen. <strong>Beperkt intrusief:</strong> montage van ontbrekende sensoren, afhankelijk van het kanaal.</td>
+        </tr>
+        <tr>
+          <td><strong>Programmafase, gereedschap-ID en cyclusgrenzen</strong></td>
+          <td>Lees die uit de CNC. Groepeer daarmee vergelijkbare bewerkingsfasen en gebruik een referentie per fase.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per faseovergang of cyclusgrens</td>
+          <td><strong>Niet-intrusief:</strong> Lees bestaande CNC-signalen uit.</td>
+        </tr>
+        <tr>
+          <td><strong>Opwarmvenster (30 samples) en incidentlabels</strong></td>
+          <td>Verzamel 30 geldige samples per kanaal voor de automatische statistiek (Welford en EWMA). Laat de operator normale overgangen en incidenten labelen.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>1 Hz tijdens opwarming, labels per gebeurtenis</td>
+          <td><strong>Niet-intrusief:</strong> Gebruik software en bestaande operatorregistratie.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>2. Praktische benadering</h3>
+    <p>Bij herhalende cycli volstaat één signaal om van het normale patroon afwijkende vensters te vinden. De oorzaak moet je nog toetsen.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Wat wil je benaderen?</th>
+          <th scope="col">Praktisch alternatief (proxy)</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Eenvoudige cyclusbewaking op één kanaal</strong></td>
+          <td>Meet fasestroom (A) met een opklikbare stroomtang of acceleratie-RMS met een magneetaccelerometer. Leid cyclusgrenzen af uit het patroon. Zonder actief vermogen in W werkt de breukheuristiek niet.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>1 Hz voor de bewaking, RMS per meetvenster</td>
+          <td><strong>Niet-intrusief:</strong> Tijdelijke montage zonder wijziging van de machine. Laat plaatsing in de elektrische kast uitvoeren door een bevoegd elektricien.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Vergelijk meetopstellingen: <a href="bronnen.html#box-afwijkingsdetectie">Sensorbox</a> · <a href="bronnen.html#box-cnc-afwijkingsdetectie">Sensorbox + machinedata</a> · <a href="bronnen.html#box-cnc-operator-afwijkingsdetectie">Sensorbox + machinedata + operatorfeedback</a>.</p>
+  </section>
+
+  <section class="reading">
+    <h2>Hoe het model werkt (in het kort)</h2>
+    <p>Actieve meetkanalen en modeluitkomsten → Welford-statistiek voor Z-scores, EWMA voor aanhoudende verschuivingen en sprongdetectie → score en melding per kanaal. Voorbeeldkanalen zijn actief vermogen, acceleratie-RMS, AE-RMS, voorspelde R<sub>a</sub> en slijtage-index.</p>
+    <p>De breukheuristiek meldt mogelijke gereedschapsbreuk wanneer actief vermogen <strong>onder 60% van het voortschrijdende gemiddelde</strong> valt, nadat het kanaal is opgewarmd en het gemiddelde boven 300 W ligt. Controleer of de daling bij de programmafase past.</p>
+    <h3>Kalibratielus</h3>
+    <p>Reken op een opwarmtijd van 30 samples per kanaal voor de statistische meldingen. Dat is ongeveer 30 seconden bij geldige updates op 1 Hz. Z-score en EWMA worden online bijgewerkt. Eén of twee manuele labels helpen de interpretatie en ijken geen modelparameters via RLS.</p>
+    <div role="region" class="lab" data-model="afwijkingsdetectie" aria-label="Vergelijk een cyclus met de referentie">
+  <div class="lab-controls"><h3>Vergelijk een cyclus met de referentie</h3><p>De fictieve referentie voor dezelfde programmafase is 2,0 kW met een standaardafwijking van 0,1 kW. Vergelijk twee cycli van elk vijf opeenvolgende meetpunten.</p>
     <form><label for="v0">Cyclus</label>
 <select id="v0"><option>A</option><option>B</option></select>
 <label for="v1">Meldgrens (standaardafwijkingen)</label>
@@ -29,26 +114,39 @@
     <output class="trial-result" aria-live="polite"></output>
   </div>
   <figure><canvas aria-label="Grafiek van het rekenvoorbeeld" role="img"></canvas><figcaption></figcaption></figure>
-</section>
-<script defer src="proeven.js"></script>
-<section class="reading"><h2>Welke gegevens heb je nodig?</h2><p><strong>Invoer.</strong> Eén tijdreeks met geldige waarden en een referentie uit vergelijkbare cycli volstaan voor een eerste kanaal. Geschikt zijn bijvoorbeeld actief vermogen in W, acceleratie-RMS in m/s² of AE-RMS met vastgelegde schaal. De Python-module kan ook modeluitkomsten bewaken. Leg machine, programma, gereedschap, materiaal, tijdstap en sensorpositie vast. Laat de operator normale overgangen, geplande wissels en bekende incidenten labelen.</p>
-    <h3>Wat kan jouw meetopstelling?</h3>
-    <dl class="sources">
-      <div><dt>Sensorbox <span class="model-status indicator">Alleen indicatie</span></dt><dd>Bij herhalend werk kun je een afwijkend stroom- of trillingspatroon herkennen. De box moet de cyclusgrenzen zelf schatten. <a href="bronnen.html#box-afwijkingsdetectie" aria-label="Bekijk deze meetopstelling: Sensorbox">Bekijk deze meetopstelling</a></dd></div>
-      <div><dt>Sensorbox + machinedata <span class="model-status direct">Direct bruikbaar</span></dt><dd>Gebruik de programmastap als startpunt. Vergelijk stroom en trilling telkens tijdens dezelfde snede. <a href="bronnen.html#box-cnc-afwijkingsdetectie" aria-label="Bekijk deze meetopstelling: Sensorbox + machinedata">Bekijk deze meetopstelling</a></dd></div>
-      <div><dt>Sensorbox + machinedata + operatorfeedback <span class="model-status direct">Direct bruikbaar</span></dt><dd>De box signaleert een afwijking per programmastap. De operator geeft aan of het om een incident of een normale overgang ging. <a href="bronnen.html#box-cnc-operator-afwijkingsdetectie" aria-label="Bekijk deze meetopstelling: Sensorbox + machinedata + operatorfeedback">Bekijk deze meetopstelling</a></dd></div>
-    </dl>
+</div>
   </section>
-<section class="reading"><h2>Wat voegt meten op je eigen machine toe?</h2><p>Een referentie per bewerkingsfase voorkomt dat een normale gereedschapswissel als incident verschijnt. Stel dat het actieve vermogen in dezelfde snede gemiddeld 2,0 kW bedraagt met een standaardafwijking van 0,1 kW. Een waarde van 2,4 kW ligt <strong>vier standaardafwijkingen</strong> boven dat gemiddelde. De score wijst een tijdstip aan voor onderzoek.</p></section>
-<section class="reading"><h2>Hoe aanpakken in de praktijk?</h2><ol><li>Selecteer normale cycli met dezelfde machine, programmafase en gereedschapscontext. Controleer tijdstempels, ontbrekende waarden en eenheden.</li><li>Bepaal de referentie en kies een meldregel op een eerste reeks. Noteer of die reageert op een piek, een sprong of een aanhoudende verschuiving.</li><li>Bevries de instellingen voor de toets. Gebruik apart gehouden cycli met normale overgangen én door de operator bevestigde incidenten. Rapporteer valse meldingen per bedrijfsuur en het aantal teruggevonden incidenten op het totale aantal bekende incidenten.</li></ol></section>
-<section class="reading">
-  <details><summary>Formule en toepassingsgrenzen</summary>
-    <p><strong>z = (x − μ) / σ</strong></p>
-    <p>x is de nieuwe waarde. μ en σ zijn het gemiddelde en de standaardafwijking van de referentie voor dezelfde bewerkingsfase. Bij 2,4 kW tegenover 2,0 kW met σ = 0,1 kW is z = 4. Een z-score vraagt voldoende referentiemetingen en een positieve σ.</p>
-    <p>Voor geleidelijke verschuivingen gebruik je een gewogen gemiddelde: EWMAₜ = α × xₜ + (1 − α) × EWMAₜ₋₁. Een kleinere α dempt losse pieken sterker. Toets de gekozen alarmgrens op normale cycli en bekende incidenten.</p>
-  </details>
-</section>
-<p><a href="index.html">Terug naar alle modellen</a></p></main>
-<footer class="wrap">COOCK+ · VIVES en Sirris</footer>
+
+  <section class="reading">
+    <h2>Wat doe je met het resultaat?</h2>
+    <ul>
+      <li>Als een dip onder de breukgrens midden in de snede valt, volg de machineprocedure en inspecteer gereedschap en stuk.</li>
+      <li>Als een melding bij elke normale faseovergang terugkomt, bouw een referentie per fase en toets opnieuw op afzonderlijke cycli.</li>
+      <li>Als EWMA geleidelijk verschuift, vergelijk snijkant, materiaalbatch en sensormontage voordat je procesinstellingen wijzigt.</li>
+    </ul>
+  </section>
+</main>
+<script defer src="proeven.js"></script>
+<footer class="wrap project-footer">
+  <div>
+    <p>COOCK+ · 4.0 Maturiteitsversnelling</p>
+    <div class="project-logos">
+      <a href="https://www.vives.be/nl/onderzoek/mechatronics-predictive-ai-digital-shift/40-maturiteitsversnelling">
+        <img src="assets/vives.png" alt="Hogeschool VIVES" width="160" height="90" loading="lazy">
+      </a>
+      <a href="https://www.sirris.be/en">
+        <img src="assets/sirris.svg" alt="Sirris" width="140" height="27" loading="lazy">
+      </a>
+    </div>
+  </div>
+  <div>
+    <p>Met steun van</p>
+    <div class="project-logos">
+      <a href="https://www.vlaio.be/nl">
+        <img src="assets/vlaio.png" alt="VLAIO" width="144" height="56" loading="lazy">
+      </a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

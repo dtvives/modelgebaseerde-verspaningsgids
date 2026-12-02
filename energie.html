@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Energie per stuk | Verspaningsgids</title>
+  <title>Energie &amp; Specifieke Snijenergie (SEC) | Verspaningsgids</title>
   <link rel="stylesheet" href="gids.css">
 </head>
 <body>
@@ -15,19 +15,116 @@
   </div>
 </nav></header>
 <main class="wrap">
-  <section class="hero detail">
-    <p class="eyebrow">Energie · Productie</p>
-    <h1>Hoeveel energie kost een goed stuk?</h1>
-    <p class="intro">Baken een meetvenster af. Deel het elektriciteitsverbruik binnen dat venster door het aantal goede stukken dat in dezelfde periode is geproduceerd.</p>
+  <header class="hero detail">
+    <ul class="model-tags" aria-label="Modelkenmerken" role="list">
+      <li class="tag">Kracht, Vermogen &amp; Efficiëntie</li>
+      <li class="tag">Draaien en frezen</li>
+      <li class="tag">Maturiteitsniveau 3</li>
+    </ul>
+    <h1>Energie &amp; Specifieke Snijenergie (SEC)</h1>
+    <p class="intro">Vraagt deze snede meer energie per mm³ dan normaal?</p>
+  </header>
+
+  <section class="reading">
+    <h2>Waarom dit van belang is</h2>
+    <p>Specifieke snijenergie (SEC) maakt vergelijkbare sneden inzichtelijk, ook wanneer ze verschillende volumes verspanen. Een stijgende SEC kan wijzen op een botte snijkant of ongunstige instellingen. De leegloopanalyse toont waar de machine ook buiten de snede energie verbruikt.</p>
   </section>
-<section class="reading"><h2>Toepassing bij draaien en frezen</h2>
-<dl class="sources">
-<div><dt>Draaien</dt><dd>Meet bijvoorbeeld van cyclusstart tot gereedmelding voor een serie gedraaide assen. Neem laden en wachten telkens op dezelfde manier mee. Deel de kWh door de goedgekeurde assen.</dd></div>
-<div><dt>Frezen</dt><dd>Gebruik dezelfde berekening voor gefreesde stukken. Bij meerdere stukken per opspanning tel je de goede stukken in de volledige cyclus. Leg vast of gereedschapswissels en palletwissels binnen het venster vallen.</dd></div>
-</dl></section>
-  <section class="lab" aria-labelledby="example">
+
+  <section class="reading">
+    <h2>Toepassing bij draaien en frezen</h2>
+    <dl class="sources">
+      <div><dt>Draaien</dt><dd>Bepaal de materiaalafname uit snijsnelheid, voeding per omwenteling en snedediepte of uit verspaand volume per tijd. De huidige Python-module gebruikt een freesformule voor de materiaalafname. Bereken en toets die invoer voor draaien afzonderlijk.</dd></div>
+      <div><dt>Frezen</dt><dd>Gebruik toerental × tandenaantal × voeding per tand × axiale en radiale ingreep voor het verspaande volume per minuut bij constante ingreep.</dd></div>
+    </dl>
+  </section>
+
+  <section class="reading">
+    <h2>Hoe aanpakken in de praktijk</h2>
+    <p>Bereken SEC met een volledige meting. Gebruik bestaande signalen of tellerstanden als je de machine zo min mogelijk wilt aanpassen.</p>
+
+    <h3>1. Volgens het model</h3>
+    <p>Meet het netto snijvermogen en de materiaalafname om de energie per verspaande mm³ te bepalen.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Benodigd gegeven</th>
+          <th scope="col">Hoe meten of ophalen</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Actief vermogen P<sub>c</sub> en leegloop P<sub>c,0</sub> (W)</strong></td>
+          <td>Lees een gevalideerd CNC-vermogenssignaal uit of gebruik op de hoofdvoeding of spindelaandrijving een driefasenvermogens&shy;transducer die stroom én spanning meet. Meet leegloop bij vergelijkbaar toerental en hulpverbruik.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>1 Hz</td>
+          <td><strong>Niet-intrusief:</strong> CNC-uitlezing. <strong>Beperkt intrusief:</strong> installatie in de elektrische kast door een bevoegd elektricien.</td>
+        </tr>
+        <tr>
+          <td><strong>Spiltoerental n (omw/min) of snijsnelheid V<sub>c</sub></strong></td>
+          <td>Lees uit via een beschikbare CNC-interface, zoals OPC UA, MTConnect of FANUC FOCAS. Zonder CNC-koppeling kun je toerental meten met een externe optische of inductieve sensor.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>1 Hz bij live uitlezing</td>
+          <td><strong>Niet-intrusief:</strong> CNC-uitlezing of tijdelijke externe meting.</td>
+        </tr>
+        <tr>
+          <td><strong>Snijparameters en geometrie</strong></td>
+          <td>Haal bij frezen f<sub>z</sub>, z, a<sub>p</sub>, a<sub>e</sub> en D uit CAM, de gereedschapsfiche of operatorinvoer. Gebruik bij draaien de materiaalafname voor de betreffende draaibewerking.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per bewerking</td>
+          <td><strong>Niet-intrusief:</strong> Gebruik bestaande gegevens.</td>
+        </tr>
+        <tr>
+          <td><strong>Meetvenster en goede stukken</strong></td>
+          <td>Haal cyclusstart en -einde uit de CNC of noteer ze manueel. Tel goedgekeurde stukken in hetzelfde venster.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per meetvenster</td>
+          <td><strong>Niet-intrusief:</strong> Gebruik bestaande signalen of registratie.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>2. Praktische benadering</h3>
+    <p>Zonder actief vermogen kun je een belastingstrend volgen. Een bestaande kWh-meter geeft absolute energie over een afgebakende reeks.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Wat wil je benaderen?</th>
+          <th scope="col">Praktisch alternatief (proxy)</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Relatieve snijbelasting</strong></td>
+          <td>Log RMS-fasestroom met opklikbare stroomtangen (A) binnen dezelfde bewerking. Door de variabele vermogensfactor levert dit geen absolute W, SEC of kWh.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>1 Hz</td>
+          <td><strong>Niet-intrusief:</strong> Tijdelijk en zonder aanpassing aan de bedrading. Laat plaatsing in de kast uitvoeren door een bevoegd elektricien.</td>
+        </tr>
+        <tr>
+          <td><strong>Snijparameters zonder live CNC-data</strong></td>
+          <td>Neem de waarden over uit het NC-programma. Werkelijke voedings- en toerentaloverrides ontbreken.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per programma</td>
+          <td><strong>Niet-intrusief:</strong> Lees het programma uit.</td>
+        </tr>
+        <tr>
+          <td><strong>Energie per goed stuk over een reeks</strong></td>
+          <td>Deel het verschil tussen twee standen van de bestaande kWh-meter door het aantal goede stukken. De teller levert geen SEC per snede.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Bij begin en einde van de reeks</td>
+          <td><strong>Niet-intrusief:</strong> Gebruik de bestaande teller.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Vergelijk meetopstellingen: <a href="bronnen.html#box-energie">Sensorbox</a> · <a href="bronnen.html#box-cnc-energie">Sensorbox + machinedata</a> · <a href="bronnen.html#box-cnc-operator-energie">Sensorbox + machinedata + operatorfeedback</a>.</p>
+  </section>
+
+  <section class="reading">
+    <h2>Hoe het model werkt (in het kort)</h2>
+    <p>Actief vermogen tijdens de snede en bij leegloop + materiaalafname (MRR) → netto snijvermogen delen door MRR → SEC in J/mm³. <strong>SEC = (P<sub>c</sub> − P<sub>c,0</sub>) / MRR</strong>, met vermogen in W en MRR in mm³/s. Volg het geschatte leegloopaandeel apart binnen een vaste meetgrens, volgens de uitgangspunten van <a href="https://www.iso.org/standard/70035.html">ISO 14955-1</a>.</p>
+    <h3>Kalibratielus</h3>
+    <p>Het exponentieel voortschrijdend gemiddelde (EMA) past SEC<sub>ref</sub> automatisch aan bij elke geldige positieve SEC. Een of twee handmatig gelabelde referentiesneden helpen de startwaarde en de leegloopmeting te toetsen. Een reeks vergelijkbare sneden levert een stabielere referentie.</p>
+    <div role="region" class="lab" aria-labelledby="example">
     <div class="lab-controls">
-      <h2 id="example">Reken een meetvenster door</h2>
+      <h3 id="example">Reken kWh per goed stuk door</h3>
       <form id="energy">
         <label for="power">Gemiddeld actief vermogen <span>kW</span></label>
         <input id="power" type="text" inputmode="decimal" value="2" autocomplete="off">
@@ -48,30 +145,39 @@
       <canvas id="chart" role="img" aria-label="Oppervlakte onder het gemiddelde vermogen in het meetvenster"></canvas>
       <figcaption>De gekleurde oppervlakte stelt het energieverbruik voor. De horizontale lijn geeft het gemiddelde vermogen in dit tijdvak weer.</figcaption>
     </figure>
+  </div>
   </section>
-<section class="reading"><h2>Wat voegt meten op je eigen machine toe?</h2><p>Een echte energiemeting neemt ook wachten, pompen en hulpverbruik mee voor zover ze binnen het meetpunt vallen. Stel dat de teller tijdens een order met <strong>1,20 kWh</strong> stijgt en negen van tien stukken goed zijn. Dan is het verbruik <strong>0,133 kWh per goed stuk</strong>. Wie alle geproduceerde stukken telt, beantwoordt een andere vraag en komt op 0,120 kWh.</p></section>
-<section class="reading"><h2>Hoe aanpakken in de praktijk?</h2><ol><li>Kies het meetpunt en de ordergrenzen. Noteer begin- en eindtijd, meterstanden en het aantal goedgekeurde stukken.</li><li>Bereken het verschil in kWh per goed stuk. Als je actief vermogen logt, integreer dan over dezelfde tijdstippen en controleer op ontbrekende intervallen.</li><li>Vergelijk op een volgende order de geïntegreerde kWh met het verschil op een onafhankelijke referentiemeter aan dezelfde systeemgrens. Controleer de noemer tegen de kwaliteitsregistratie. Vergelijk procesinstellingen pas over orders met vergelijkbare inhoud en bezetting.</li></ol></section>
+
   <section class="reading">
-    <h2>Wat heb je nodig op de machine?</h2>
-    <dl class="sources">
-      <div><dt>Energie of actief vermogen <span>Elektrische meting</span></dt><dd>Lees de begin- en eindstand in kWh af van een energiemeter, of log actief vermogen met een geschikte vermogensmeter. Op een driefasenmachine gebruik je een gevalideerde driefasenmeting. Met alleen een stroommeting kun je kWh schatten. Bij ongeveer symmetrische driefasenbelasting geldt P (kW) ≈ √3 × lijnspanning (V) × RMS-lijnstroom (A) × totale vermogensfactor / 1000. Neem de netspanning en vermogensfactor aan en tel per interval P × tijd in uren op. Toets de schatting bij stilstand en tijdens bewerking aan een kWh-meter op hetzelfde meetpunt.</dd></div>
-      <div><dt>Begin en einde <span>CNC of operator</span></dt><dd>Gebruik tijdstippen uit het programma of laat de operator ze noteren. Spreek af of opwarmen, wachten en hulpverbruik in de meting zitten. Hanteer bij elke vergelijking dezelfde meetgrens.</dd></div>
-      <div><dt>Goedgekeurde stukken <span>Kwaliteitsregistratie</span></dt><dd>Gebruik goedgekeurde aantallen uit de registratie of laat de operator ze tellen. Een gewone CNC-stukteller telt mogelijk ook afkeur. Het verbruik van die afkeur zit wel in je meetvenster.</dd></div>
-    </dl>
-    <details><summary>Formule en controlemeting</summary>
-      <p><strong>kWh per goed stuk = energie in het meetvenster / aantal goede stukken.</strong> Bij gemiddeld vermogen in kW is de energie gelijk aan vermogen × minuten / 60. Bij wisselend vermogen tel je de energie per tijdstap op of gebruik je het verschil tussen twee meterstanden.</p>
-      <p>Vergelijk de uitkomst met het verschil op de energiemeter over hetzelfde venster. Bij nul goede stukken blijft het totale verbruik bruikbaar en is de waarde per goed stuk onbepaald.</p>
-    </details>
-  
-    <h3>Wat kan jouw meetopstelling?</h3>
-    <dl class="sources">
-      <div><dt>Sensorbox <span class="model-status estimate">Schatting</span></dt><dd>Schat kWh uit RMS-stroom, vaste netspanning en een aangenomen vermogensfactor. Voor kWh per stuk moet ook het aantal stukken in het meetvenster bekend zijn. <a href="bronnen.html#box-energie" aria-label="Bekijk deze meetopstelling: Sensorbox">Bekijk deze meetopstelling</a></dd></div>
-      <div><dt>Sensorbox + machinedata <span class="model-status direct">Direct bruikbaar</span></dt><dd>Levert de CNC actief vermogen of een energieteller, dan bereken je kWh per cyclus. Met een teller voor goede stukken krijg je ook kWh per goed stuk. <a href="bronnen.html#box-cnc-energie" aria-label="Bekijk deze meetopstelling: Sensorbox + machinedata">Bekijk deze meetopstelling</a></dd></div>
-      <div><dt>Sensorbox + machinedata + operatorfeedback <span class="model-status direct">Direct bruikbaar</span></dt><dd>Gebruik CNC-energie of laat de operator een kWh-meter aflezen. Deel het verschil in kWh door het bevestigde aantal goede stukken uit dezelfde periode. <a href="bronnen.html#box-cnc-operator-energie" aria-label="Bekijk deze meetopstelling: Sensorbox + machinedata + operatorfeedback">Bekijk deze meetopstelling</a></dd></div>
-    </dl>
+    <h2>Wat doe je met het resultaat?</h2>
+    <ul>
+      <li>Als SEC meer dan 50% boven de referentie komt bij dezelfde snede, inspecteer de wisselplaat en controleer materiaalbatch en instellingen.</li>
+      <li>Als SEC ontbreekt bij een zeer lage materiaalafname, controleer eerst op luchtsnijden of ontbrekende CAM-invoer.</li>
+      <li>Als het leegloopaandeel hoog blijft, lokaliseer wachtfasen en toets het effect van een aangepaste cyclus met dezelfde meetgrens.</li>
+    </ul>
   </section>
 </main>
 <script src="gids.js"></script>
-<footer class="wrap">COOCK+ · VIVES en Sirris</footer>
+<footer class="wrap project-footer">
+  <div>
+    <p>COOCK+ · 4.0 Maturiteitsversnelling</p>
+    <div class="project-logos">
+      <a href="https://www.vives.be/nl/onderzoek/mechatronics-predictive-ai-digital-shift/40-maturiteitsversnelling">
+        <img src="assets/vives.png" alt="Hogeschool VIVES" width="160" height="90" loading="lazy">
+      </a>
+      <a href="https://www.sirris.be/en">
+        <img src="assets/sirris.svg" alt="Sirris" width="140" height="27" loading="lazy">
+      </a>
+    </div>
+  </div>
+  <div>
+    <p>Met steun van</p>
+    <div class="project-logos">
+      <a href="https://www.vlaio.be/nl">
+        <img src="assets/vlaio.png" alt="VLAIO" width="144" height="56" loading="lazy">
+      </a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

@@ -14,39 +14,143 @@
     <a href="bronnen.html">Modellen per meetopstelling</a>
   </div>
 </nav></header>
-<main class="wrap"><section class="hero detail"><p class="eyebrow">Kwaliteit · Materiaalvariatie</p><h1>Gedraagt deze materiaalbatch zich anders?</h1><p class="intro">Een afwijkende batch selecteren voor materiaalonderzoek. Vergelijk alleen dezelfde snede, hetzelfde gereedschap en vergelijkbare slijtage.</p></section>
-<section class="reading"><h2>Toepassing bij draaien en frezen</h2>
-<dl class="sources">
-<div><dt>Draaien</dt><dd>Vergelijk staven uit twee batches bij gelijke snijsnelheid, voeding per omwenteling, snedediepte en snijkanttoestand. Neem per stuk een vergelijkbaar segment in volle snede.</dd></div>
-<div><dt>Frezen</dt><dd>Vergelijk dezelfde freesbaan in beide batches. Houd voeding per tand en axiale en radiale ingreep gelijk. Gebruik een vergelijkbaar venster uit de baan, omdat in- en uitlopen de belasting veranderen.</dd></div>
-</dl></section>
-<section class="lab" data-model="materiaalvariatie" aria-label="Vergelijk de kracht van twee batches">
-  <div class="lab-controls"><h2>Vergelijk de kracht van twee batches</h2><p>Elke waarde is een fictieve snede in dezelfde freesbaan. Kies onder welke gereedschapsconditie batch B werd gemeten.</p>
+<main class="wrap">
+  <header class="hero detail">
+    <ul class="model-tags" aria-label="Modelkenmerken" role="list">
+      <li class="tag">Kwaliteit, Materiaal &amp; Procesbewaking</li>
+      <li class="tag">Draaien en frezen</li>
+      <li class="tag">Maturiteitsniveau 3</li>
+    </ul>
+    <h1>Materiaalvariatie</h1>
+    <p class="intro">Gedraagt deze materiaalbatch zich anders?</p>
+  </header>
+
+  <section class="reading">
+    <h2>Waarom dit van belang is</h2>
+    <p>Een materiaalbatch kan de snijbelasting en standtijd veranderen. Door gelijke sneden te vergelijken kun je een verdachte batch selecteren voor hardheidsmeting of materiaalinspectie.</p>
+  </section>
+
+  <section class="reading">
+    <h2>Toepassing bij draaien en frezen</h2>
+    <dl class="sources">
+      <div><dt>Draaien</dt><dd>Vergelijk dezelfde diameter of snijsnelheid, voeding en ingreep met vergelijkbare slijtage. Registreer stuk en batch bij de snede.</dd></div>
+      <div><dt>Frezen</dt><dd>Vergelijk dezelfde baanfase met gelijke tandbelasting en ingreep. Gebruik dezelfde houder, koeling en sensormontage.</dd></div>
+    </dl>
+  </section>
+
+  <section class="reading">
+    <h2>Hoe aanpakken in de praktijk</h2>
+    <p>Gebruik actief vermogen en procesdata voor een hardheidsindicatie. Voeg een gekoppelde AE-sensor toe voor verspaanbaarheid en inclusies. Zonder vaste installatie kun je starten met een batchvergelijking en steekproeven.</p>
+
+    <h3>1. Volgens het model</h3>
+    <p>Het model gebruikt kracht voor de hardheidsindicatie en structuurgebonden akoestische emissie (AE) voor een indicatie van verspaanbaarheid en mogelijke inclusies.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Benodigd gegeven</th>
+          <th scope="col">Hoe meten of ophalen</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Actief vermogen P<sub>c</sub> en P<sub>c,0</sub> (W) en snijsnelheid V<sub>c</sub></strong></td>
+          <td>Meet met een driefasenvermogens&shy;transducer of gevalideerd CNC-signaal en haal V<sub>c</sub> uit CNC en geometrie. Vergelijk F<sub>c,live</sub> met de verwachte kracht bij de geschatte slijtage VB.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>1 Hz voor actief vermogen, Vc bij dezelfde snedefase</td>
+          <td><strong>Niet-intrusief:</strong> CNC-uitlezing. <strong>Beperkt intrusief:</strong> installatie in de elektrische kast door een bevoegd elektricien.</td>
+        </tr>
+        <tr>
+          <td><strong>Structuurgebonden AE (hoogfrequente golfvorm, RMS en pieken)</strong></td>
+          <td>Koppel een piëzo-elektrische AE-sensor op de opspanning of het spilhuis. Stem acquisitie af op de meetband en bepaal AE-RMS en pieken per venster.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Hoogfrequent volgens de AE-meetband, RMS en pieken per venster</td>
+          <td><strong>Beperkt intrusief:</strong> Een vaste mechanische koppeling is nodig.</td>
+        </tr>
+        <tr>
+          <td><strong>Batch-ID, snijkanttoestand en vergelijkbare snedefase</strong></td>
+          <td>Koppel operator- of ERP-registratie van batch en snijkant aan de CNC-programmafase.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per batch, wissel of snedefase</td>
+          <td><strong>Niet-intrusief:</strong> Gebruik bestaande registratie en CNC-data.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>2. Praktische benadering</h3>
+    <p>Een tijdelijk stroom- of trillingssignaal kan een batchverschil aanwijzen. Voor de oorzaak heb je een afzonderlijke toets nodig.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Wat wil je benaderen?</th>
+          <th scope="col">Praktisch alternatief (proxy)</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Signaalvergelijking tussen batches</strong></td>
+          <td>Vergelijk fasestroom (A) of acceleratie-RMS tijdens dezelfde snedefase van manueel gelabelde batches. Een microfoon meet luchtgeluid en vervangt de structuurgebonden AE-sensor niet.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per snedefase, RMS per venster</td>
+          <td><strong>Niet-intrusief:</strong> Gebruik een tijdelijke magneetaccelerometer of stroomtang zonder wijziging van de bedrading. Laat plaatsing in de kast uitvoeren door een bevoegd elektricien.</td>
+        </tr>
+        <tr>
+          <td><strong>Hardheidsverschil toetsen</strong></td>
+          <td>Neem een steekproef met een mobiele hardheidsmeter of controleer het materiaalcertificaat tegen de batch-ID. Laat vermoedelijke inclusies apart onderzoeken.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per batch of steekproef</td>
+          <td><strong>Niet-intrusief:</strong> Controleer het materiaal buiten de machine.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Vergelijk meetopstellingen: <a href="bronnen.html#box-materiaalvariatie">Sensorbox</a> · <a href="bronnen.html#box-cnc-materiaalvariatie">Sensorbox + machinedata</a> · <a href="bronnen.html#box-cnc-operator-materiaalvariatie">Sensorbox + machinedata + operatorfeedback</a>.</p>
+  </section>
+
+  <section class="reading">
+    <h2>Hoe het model werkt (in het kort)</h2>
+    <p><strong>Hardheidsindicatie.</strong> Actief netto vermogen / snijsnelheid → F<sub>c,live</sub> in N → vergelijking met verwachte kracht bij de geschatte slijtage. Een relatieve krachtafwijking is een indicator. Bevestig hardheid met een hardheidsproef.</p>
+    <p><strong>Verspaanbaarheid en inclusies.</strong> Structuurgebonden akoestische emissie (AE) → AE-RMS ten opzichte van een referentie en detectie van pieken in AE of kracht binnen dit detectiepad → indicatie van gewijzigd snijgedrag of mogelijke inclusie.</p>
+    <h3>Kalibratielus</h3>
+    <p>De module past de kracht- en AE-referenties niet aan via EMA of RLS na handmetingen. Leg een referentie vast met een bekende batch en gebruik onafhankelijke metingen om afwijkingen te bevestigen.</p>
+    <div role="region" class="lab" data-model="materiaalvariatie" aria-label="Vergelijk de kracht van twee batches">
+  <div class="lab-controls"><h3>Vergelijk de kracht van twee batches</h3><p>Elke waarde is een fictieve snede in dezelfde freesbaan. Kies onder welke gereedschapsconditie batch B werd gemeten.</p>
     <form><label for="v0">Snijkant bij batch B</label>
 <select id="v0"><option>Verse snijkant zoals bij A</option><option>Verder versleten snijkant</option></select></form>
     <output class="trial-result" aria-live="polite"></output>
   </div>
   <figure><canvas aria-label="Grafiek van het rekenvoorbeeld" role="img"></canvas><figcaption></figcaption></figure>
-</section>
-<script defer src="proeven.js"></script>
-<section class="reading"><h2>Welke gegevens heb je nodig?</h2><dl class="sources"><div><dt>Krachtafwijking</dt><dd>Gemeten kracht (dynamometer) of gevalideerde kracht uit netto vermogen en snijsnelheid. Verwachte kracht uit referentiesnede en slijtagecorrectie. Relatief verschil tussen waargenomen en verwachte belasting. De bron noemt dit een hardheidsafwijking. De berekening levert geen rechtstreeks gemeten verschil in Vickers-hardheid.</dd></div><div><dt>Akoestische-emissieverhouding</dt><dd>AE-sensor met passende hoogfrequente acquisitie en reproduceerbare koppeling. Deel AE-RMS door de AE-referentie van het materiaal onder gelijke omstandigheden. Vergelijk twee batchverdelingen. Een gewone microfoon vraagt een andere meetmethode en kalibratie.</dd></div><div><dt>Ongewone pieken</dt><dd>AE-pieken en/of krachtgeschiedenis volgens het beschikbare detectiepad, baseline, stuk- en batch-ID. Markeer het tijdstip en zoom in op de snede. Een inspectie moet uitwijzen of er een insluiting aanwezig was.</dd></div></dl>
-    <h3>Wat kan jouw meetopstelling?</h3>
-    <dl class="sources">
-      <div><dt>Sensorbox <span class="model-status indicator">Alleen indicatie</span></dt><dd>Je kunt een verandering in snijgedrag zien. Zonder batchgegevens kun je die niet aan het materiaal toeschrijven. <a href="bronnen.html#box-materiaalvariatie" aria-label="Bekijk deze meetopstelling: Sensorbox">Bekijk deze meetopstelling</a></dd></div>
-      <div><dt>Sensorbox + machinedata <span class="model-status indicator">Alleen indicatie</span></dt><dd>Vergelijk belasting en trilling tijdens dezelfde snede. Voor een vergelijking per batch heb je ook batch-ID en de toestand van de snijkant nodig. <a href="bronnen.html#box-cnc-materiaalvariatie" aria-label="Bekijk deze meetopstelling: Sensorbox + machinedata">Bekijk deze meetopstelling</a></dd></div>
-      <div><dt>Sensorbox + machinedata + operatorfeedback <span class="model-status direct">Direct bruikbaar</span></dt><dd>Laat de operator batch en snijkant registreren. Vergelijk dezelfde snede tussen batches en toets een vermoed materiaalverschil met een materiaalmeting. <a href="bronnen.html#box-cnc-operator-materiaalvariatie" aria-label="Bekijk deze meetopstelling: Sensorbox + machinedata + operatorfeedback">Bekijk deze meetopstelling</a></dd></div>
-    </dl>
+</div>
   </section>
-<section class="reading"><h2>Wat voegt meten op je eigen machine toe?</h2><p>Een referentiebatch helpt materiaalverschillen onderscheiden van slijtage of gewijzigde snijcondities. Stel dat dezelfde snede bij batch A gemiddeld 200 N vraagt en bij batch B 230 N. De gemeten kracht ligt <strong>15% hoger</strong>. Dat is een verschil in snijgedrag; de oorzaak moet nog worden vastgesteld.</p></section>
-<section class="reading"><h2>Hoe aanpakken in de praktijk?</h2><ol><li>Registreer batch, gereedschapstoestand, programma, snijcondities en koeling. Meet de kracht met een dynamometer of gebruik een getoetste krachtschatting.</li><li>Meet meerdere stukken per batch en wissel waar praktisch de meetvolgorde af. Vergelijk het verschil tussen batchgemiddelden met de spreiding binnen elke batch. Controleer of slijtage mee is veranderd.</li><li>Toets het patroon op apart gehouden stukken. Vergelijk de uitkomst met een onafhankelijke hardheidsmeting of materiaalinspectie als hardheid of insluitingen de hypothese zijn. Zonder die bevestiging rapporteer je alleen de waargenomen afwijking.</li></ol></section>
-<section class="reading">
-  <details><summary>Formule en toepassingsgrenzen</summary>
-    <p><strong>Relatief krachtverschil (%) = 100 × (F − Fref) / Fref</strong></p>
-    <p>F en Fref zijn krachten in N uit vergelijkbare sneden. Bij 230 N tegenover 200 N is het verschil +15%. Herhaal op meerdere stukken en houd rekening met gereedschapsslijtage. Een hardheidsverschil toets je afzonderlijk met een materiaalproef.</p>
-    <p>Voor akoestische emissie gebruikt het model de verhouding AE-RMS / AE-referentie. Beide waarden vragen dezelfde meetschaal, koppeling en bewerkingsfase. Beide verhoudingen vereisen een positieve referentie.</p>
-  </details>
-</section>
-<p><a href="index.html">Terug naar alle modellen</a></p></main>
-<footer class="wrap">COOCK+ · VIVES en Sirris</footer>
+
+  <section class="reading">
+    <h2>Wat doe je met het resultaat?</h2>
+    <ul>
+      <li>Als de kracht na slijtagecorrectie stijgt bij dezelfde snede, neem een steekproef voor hardheidsmeting.</li>
+      <li>Als gelokaliseerde AE-pieken terugkomen, bewaar stuk-ID en tijdstip en inspecteer het materiaal op die locatie.</li>
+      <li>Als kracht en trilling tegelijk veranderen na een wissel, controleer eerst de nieuwe snijkant en de ingreep.</li>
+    </ul>
+  </section>
+</main>
+<script defer src="proeven.js"></script>
+<footer class="wrap project-footer">
+  <div>
+    <p>COOCK+ · 4.0 Maturiteitsversnelling</p>
+    <div class="project-logos">
+      <a href="https://www.vives.be/nl/onderzoek/mechatronics-predictive-ai-digital-shift/40-maturiteitsversnelling">
+        <img src="assets/vives.png" alt="Hogeschool VIVES" width="160" height="90" loading="lazy">
+      </a>
+      <a href="https://www.sirris.be/en">
+        <img src="assets/sirris.svg" alt="Sirris" width="140" height="27" loading="lazy">
+      </a>
+    </div>
+  </div>
+  <div>
+    <p>Met steun van</p>
+    <div class="project-logos">
+      <a href="https://www.vlaio.be/nl">
+        <img src="assets/vlaio.png" alt="VLAIO" width="144" height="56" loading="lazy">
+      </a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

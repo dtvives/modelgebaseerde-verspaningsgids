@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chatter | Verspaningsgids</title>
+  <title>Chatter (Stabiliteit) | Verspaningsgids</title>
   <link rel="stylesheet" href="gids.css">
 </head>
 <body>
@@ -14,14 +14,111 @@
     <a href="bronnen.html">Modellen per meetopstelling</a>
   </div>
 </nav></header>
-<main class="wrap"><section class="hero detail"><p class="eyebrow">Procesbewaking · Chatter</p><h1>Trilt deze snede door chatter?</h1><p class="intro">Twee vragen beantwoorden: welke afwijkende trilling zien we tijdens deze snede, en bij welke combinaties van toerental en snedediepte voorspelt het model stabiliteit?</p></section>
-<section class="reading"><h2>Toepassing bij draaien en frezen</h2>
-<dl class="sources">
-<div><dt>Draaien</dt><dd>Meet trillingen tijdens een stabiele en een verdachte draaisnede. Gebruik het toerental van het werkstuk om de omwentelingsfrequentie te markeren. Een stabiliteitsgrens voor draaien vraagt een model voor de draaibeitel, het werkstuk en hun opspanning.</dd></div>
-<div><dt>Frezen</dt><dd>Gebruik het toerental van de frees en het aantal snijdende tanden. Bij vier tanden en 6.000 omw/min ligt de tandpassage op 400 Hz. De grensdiepte en stabiliteitscurve hieronder horen bij deze freesaanpak.</dd></div>
-</dl></section>
-<section class="lab" data-model="chatter" aria-label="Zoek de tandpassage in het spectrum">
-  <div class="lab-controls"><h2>Zoek de tandpassage in het spectrum</h2><p>De fictieve pieken blijven op dezelfde frequenties staan. Verander de instellingen en kijk welke pieken op een veelvoud van de tandpassage vallen.</p>
+<main class="wrap">
+  <header class="hero detail">
+    <ul class="model-tags" aria-label="Modelkenmerken" role="list">
+      <li class="tag">Dynamiek &amp; Stabiliteit</li>
+      <li class="tag">Draaien en frezen</li>
+      <li class="tag">Maturiteitsniveau 2–3</li>
+    </ul>
+    <h1>Chatter (Stabiliteit)</h1>
+    <p class="intro">Is mijn snede stabiel bij dit toerental en deze snedediepte?</p>
+  </header>
+
+  <section class="reading">
+    <h2>Waarom dit van belang is</h2>
+    <p>Zelfopgewekte trillingen kunnen het oppervlak beschadigen, de standtijd verkorten en de productie vertragen. Met een meting herken je een verdachte snede. Met een stabiliteitsdiagram kies je vooraf een kansrijke instelling.</p>
+  </section>
+
+  <section class="reading">
+    <h2>Toepassing bij draaien en frezen</h2>
+    <dl class="sources">
+      <div><dt>Draaien</dt><dd>Vergelijk pieken met spilfrequentie en harmonischen. De stabiliteitslobben in deze Python-module volgen een freesmodel. Gebruik voor draaistabiliteit een gevalideerd model van de draaiopstelling.</dd></div>
+      <div><dt>Frezen</dt><dd>Markeer de tandpasfrequentie en haar harmonischen. De freeslobben geven per toerental de voorspelde grens voor axiale snedediepte bij de gekozen radiale ingreep.</dd></div>
+    </dl>
+  </section>
+
+  <section class="reading">
+    <h2>Hoe aanpakken in de praktijk</h2>
+    <p>Kies een trillingsmeting met accelerometer voor live detectie. Een tap-test helpt stabiele freesinstellingen vooraf te voorspellen, terwijl een losse microfoon als eerste controle kan dienen.</p>
+
+    <h3>1. Volgens het model</h3>
+    <p>Het model volgt live trillingen tijdens de snede. Voor de stabiliteitslobben (SLD) gebruikt het ook de dynamische respons van de opstelling.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Benodigd gegeven</th>
+          <th scope="col">Hoe meten of ophalen</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Trillingsgolfvorm en dominante frequentie f<sub>dom</sub></strong></td>
+          <td>Monteer een accelerometer op het spilhuis of de opspanning, gebruik een anti-aliasfilter en bereken f<sub>dom</sub> met een FFT op de meetbox (edge-FFT).</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>kHz voor de golfvorm, FFT per venster</td>
+          <td><strong>Beperkt intrusief:</strong> Magneet-, lijm- of schroefmontage nabij de snijzone.</td>
+        </tr>
+        <tr>
+          <td><strong>Toerental, tandenaantal, diameter en ingreep</strong></td>
+          <td>Lees het werkelijke toerental n uit de CNC. Haal tandenaantal z en diameter uit de gereedschapsfiche en a<sub>e</sub> en a<sub>p</sub> uit CAM. Gebruik n en z voor de tandpasfrequentie (TPF).</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Toerental per meetvenster, geometrie per gereedschap</td>
+          <td><strong>Niet-intrusief:</strong> Lees bestaande CNC- en CAM-data uit.</td>
+        </tr>
+        <tr>
+          <td><strong>Frequentierespons (FRF) en snijkrachtcoëfficiënt k<sub>tc</sub></strong></td>
+          <td>Meet eigenfrequentie, stijfheid en demping met een tap-test met impacthamer en accelerometer nabij de gereedschapstip. Haal k<sub>tc</sub> uit een passende materiaal-gereedschapsreferentie of snijkrachtproef.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per houder en uitsteek</td>
+          <td><strong>Niet-intrusief:</strong> Tijdelijke offline meting per houder en uitsteek, zonder permanente montage.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>2. Praktische benadering</h3>
+    <p>Zonder spilmontage of CNC-koppeling kun je verdachte signalen vinden. De frequentieclassificatie en voorspelde stabiliteitsgrens vragen extra gegevens.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Wat wil je benaderen?</th>
+          <th scope="col">Praktisch alternatief (proxy)</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Live chatterdetectie zonder spilmontage</strong></td>
+          <td>Neem hoorbaar geluid op met een microfoon. Omgevingsgeluid kan de pieken maskeren. Zonder toerental kun je ze niet betrouwbaar onderscheiden van tandpassage.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>kHz, afgestemd op de hoorbare meetband</td>
+          <td><strong>Niet-intrusief:</strong> Plaats de microfoon buiten de machine.</td>
+        </tr>
+        <tr>
+          <td><strong>Tandpasfrequentie zonder CNC-koppeling</strong></td>
+          <td>Gebruik het geprogrammeerde toerental uit de NC-code en het tandenaantal uit de gereedschapsfiche. Toerentaloverrides ontbreken.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per programma of toerentalstap</td>
+          <td><strong>Niet-intrusief:</strong> Lees het programma en de gereedschapsfiche.</td>
+        </tr>
+        <tr>
+          <td><strong>Algemene trillingsbewaking</strong></td>
+          <td>Volg traag gelogde acceleratie-RMS. Dat toont veranderingen in trillingsniveau, maar bevat geen spectrum.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>RMS per meetvenster, trage logging</td>
+          <td><strong>Beperkt intrusief:</strong> Tijdelijke magneetmontage op een vast meetpunt.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Vergelijk meetopstellingen: <a href="bronnen.html#box-chatter">Sensorbox</a> · <a href="bronnen.html#box-cnc-chatter">Sensorbox + machinedata</a> · <a href="bronnen.html#box-cnc-operator-chatter">Sensorbox + machinedata + operatorfeedback</a>.</p>
+  </section>
+
+  <section class="reading">
+    <h2>Hoe het model werkt (in het kort)</h2>
+    <p><strong>Vooraf voorspellen.</strong> Tap-test → frequentierespons (FRF) van de opstelling en snijkrachtcoëfficiënten → stabiliteitslobbendiagram (SLD) met grenssnedediepte per toerental.</p>
+    <p><strong>Live detecteren.</strong> Accelerometer → FFT op de meetbox (edge-FFT) → dominante frequentie f<sub>dom</sub> en trillingsniveau. Vergelijk f<sub>dom</sub> met tandpasfrequentie <strong>TPF = toerental × tanden / 60</strong> en haar harmonischen. Een afwijkende piek is een aanwijzing die je aan de snede toetst.</p>
+    <h3>Kalibratielus</h3>
+    <p>Na een proef met gemeten grenssnedediepte kan de module de effectieve stijfheid via EMA bijstellen. Eén of twee proefpunten kunnen een eerste bijstelling geven. Toets vervolgens andere toerentallen met dezelfde houder, uitsteek en opspanning.</p>
+    <div role="region" class="lab" data-model="chatter" aria-label="Zoek de tandpassage in het spectrum">
+  <div class="lab-controls"><h3>Zoek de tandpassage in het spectrum</h3><p>De fictieve pieken blijven op dezelfde frequenties staan. Verander de instellingen en kijk welke pieken op een veelvoud van de tandpassage vallen.</p>
     <form><label for="v0">Toerental (omw/min)</label>
 <input type="number" id="v0" value="6000" min="1" max="60000" step="any" required>
 <label for="v1">Aantal snijdende tanden</label>
@@ -30,26 +127,39 @@
     <p class="caption">De fictieve piek op 730 Hz geeft geen diagnose van je machine. Vergelijk daarvoor eigen trillingsopnames van een rustige en een verdachte snede en controleer het bewerkte oppervlak.</p>
   </div>
   <figure><canvas aria-label="Grafiek van het rekenvoorbeeld" role="img"></canvas><figcaption></figcaption></figure>
-</section>
-<script defer src="proeven.js"></script>
-<section class="reading"><h2>Welke gegevens heb je nodig?</h2><dl class="sources"><div><dt>Meten tijdens de snede</dt><dd>Gekalibreerde accelerometer met snelle golfvormopname dicht bij spil of opspanning, inclusief as, bandbreedte en samplefrequentie. Toerental uit CNC of tachometer, tandenaantal uit gereedschapsfiche. Leid RMS en dominante frequentie in Hz af uit hetzelfde venster. Tandpassagefrequentie = toerental × tanden / 60. Spectrum met tandpassage en harmonischen gemarkeerd. Leg de verdachte snede naast een bekende stabiele snede. Een traag gelogde RMS-reeks kan activiteit tonen, maar bevat onvoldoende informatie voor dit spectrum.</dd></div><div><dt>Stabiliteit voorspellen</dt><dd>Axiale/radiale ingreep en diameter uit CAM of instelling, snijkrachtcoëfficiënten uit materiaal-/toolproef. Voor de dynamische respons: eigenfrequentie, demping en stijfheid uit gekarakteriseerde opstelling, bijvoorbeeld via impacthamer en accelerometer. Diagram met toerental horizontaal, grenssnedediepte verticaal en één werkpunt. Toon de verhouding ingestelde diepte/grensdiepte. Vermeld op welke houder, uitsteek en opspanning de curve berust.</dd></div></dl>
-    <h3>Wat kan jouw meetopstelling?</h3>
-    <dl class="sources">
-      <div><dt>Sensorbox <span class="model-status indicator">Alleen indicatie</span></dt><dd>Een snelle trillingsopname kan verdachte frequentiepieken tonen. Een gemiddeld trillingsniveau volstaat daarvoor niet. <a href="bronnen.html#box-chatter" aria-label="Bekijk deze meetopstelling: Sensorbox">Bekijk deze meetopstelling</a></dd></div>
-      <div><dt>Sensorbox + machinedata <span class="model-status indicator">Alleen indicatie</span></dt><dd>Koppel een snelle trillingsopname aan het toerental. Bij frezen helpt het tandenaantal om tandpassage te onderscheiden van een verdachte piek. <a href="bronnen.html#box-cnc-chatter" aria-label="Bekijk deze meetopstelling: Sensorbox + machinedata">Bekijk deze meetopstelling</a></dd></div>
-      <div><dt>Sensorbox + machinedata + operatorfeedback <span class="model-status direct">Direct bruikbaar</span></dt><dd>Koppel snelle trillingsopnames aan toerental en snede. Laat de operator verdachte én rustige sneden beoordelen op chattersporen. <a href="bronnen.html#box-cnc-operator-chatter" aria-label="Bekijk deze meetopstelling: Sensorbox + machinedata + operatorfeedback">Bekijk deze meetopstelling</a></dd></div>
-    </dl>
+</div>
   </section>
-<section class="reading"><h2>Wat voegt meten op je eigen machine toe?</h2><p>Eigen opnames laten zien welke frequenties bij een normale snede horen. Markeer de tandpassage en haar harmonischen op beide opnames. Vergelijk vervolgens eventuele extra pieken met zichtbare sporen op het oppervlak van de bijbehorende snede.</p></section>
-<section class="reading"><h2>Hoe aanpakken in de praktijk?</h2><ol><li>Registreer een gekende stabiele snede met een vast gemonteerde accelerometer. Bewaar toerental, tandenaantal, ingreep, samplefrequentie en het tijdvenster.</li><li>Vergelijk met een bestaande verdachte opname onder vergelijkbare condities. Markeer tandpassage en harmonischen. Laat het oppervlak onafhankelijk beoordelen en leg het oordeel naast het spectrum.</li><li>Leg de detectieregel vast en test op afzonderlijke gelabelde sneden. Tel gemiste chatter en valse meldingen. Beoordeel een voorspelde stabiliteitsgrens apart met proefpunten waarvan toerental, diepte en waargenomen stabiliteit bekend zijn.</li></ol></section>
-<section class="reading">
-  <details><summary>Formule en toepassingsgrenzen</summary>
-    <p><strong>Tandpassagefrequentie = n × z / 60</strong></p>
-    <p>Bij frezen is n het toerental in omw/min en z het aantal snijdende tanden. Bij 6.000 omw/min en vier tanden verwacht je een component op 400 Hz en mogelijk harmonischen. Vergelijk pieken met een stabiele snede bij hetzelfde toerental. Een extra piek vraagt controle van opname en oppervlak.</p>
-    <p>De analytische stabiliteitsindex is SI = aₚ / aₚ,lim. Dit vergelijkt de ingestelde axiale snedediepte met de voorspelde grensdiepte bij dat toerental, beide in mm. Boven 1 ligt de instelling boven de modelgrens. Voor de grensdiepte heb je de dynamische respons van de gemonteerde frees en de snijcondities nodig.</p>
-  </details>
-</section>
-<p><a href="index.html">Terug naar alle modellen</a></p></main>
-<footer class="wrap">COOCK+ · VIVES en Sirris</footer>
+
+  <section class="reading">
+    <h2>Wat doe je met het resultaat?</h2>
+    <ul>
+      <li>Als een nieuwe piek buiten de verwachte harmonischen samenvalt met chattersporen, laat de operator de snede beoordelen en toets een aangepast toerental op een proefstuk.</li>
+      <li>Als het werkpunt boven de voorspelde stabiliteitsgrens ligt, toets een lagere axiale snedediepte of een toerental met meer marge.</li>
+      <li>Als houder of uitsteek wijzigt, meet de respons opnieuw voordat je de lobben gebruikt.</li>
+    </ul>
+  </section>
+</main>
+<script defer src="proeven.js"></script>
+<footer class="wrap project-footer">
+  <div>
+    <p>COOCK+ · 4.0 Maturiteitsversnelling</p>
+    <div class="project-logos">
+      <a href="https://www.vives.be/nl/onderzoek/mechatronics-predictive-ai-digital-shift/40-maturiteitsversnelling">
+        <img src="assets/vives.png" alt="Hogeschool VIVES" width="160" height="90" loading="lazy">
+      </a>
+      <a href="https://www.sirris.be/en">
+        <img src="assets/sirris.svg" alt="Sirris" width="140" height="27" loading="lazy">
+      </a>
+    </div>
+  </div>
+  <div>
+    <p>Met steun van</p>
+    <div class="project-logos">
+      <a href="https://www.vlaio.be/nl">
+        <img src="assets/vlaio.png" alt="VLAIO" width="144" height="56" loading="lazy">
+      </a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

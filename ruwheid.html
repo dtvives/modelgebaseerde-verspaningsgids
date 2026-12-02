@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ruwheid bij draaien | Verspaningsgids</title>
+  <title>Oppervlakteruwheid (Ra) | Verspaningsgids</title>
   <link rel="stylesheet" href="gids.css">
 </head>
 <body>
@@ -15,19 +15,105 @@
   </div>
 </nav></header>
 <main class="wrap">
-  <section class="hero detail">
-    <p class="eyebrow">Oppervlaktekwaliteit · Draaien</p>
-    <h1>Hoe glad kan ik draaien?</h1>
-    <p class="intro">Schat de ideale oppervlakteruwheid Ra uit de voeding en de neusradius van de snijplaat. Gebruik de uitkomst om twee instellingen te vergelijken.</p>
+  <header class="hero detail">
+    <ul class="model-tags" aria-label="Modelkenmerken" role="list">
+      <li class="tag">Kwaliteit, Materiaal &amp; Procesbewaking</li>
+      <li class="tag">Draaien en frezen</li>
+      <li class="tag">Maturiteitsniveau 1–3</li>
+    </ul>
+    <h1>Oppervlakte&shy;ruwheid (R<sub>a</sub>)</h1>
+    <p class="intro">Welke ruwheid kan ik verwachten bij deze voeding?</p>
+  </header>
+
+  <section class="reading">
+    <h2>Waarom dit van belang is</h2>
+    <p>Een ruwheidsschatting helpt een voeding kiezen voor de gevraagde oppervlaktekwaliteit. Een te lage voeding verlengt de cyclus, terwijl te hoge ruwheid kan leiden tot nabewerking of afkeur.</p>
   </section>
-<section class="reading"><h2>Toepassing bij draaien en frezen</h2>
-<dl class="sources">
-<div><dt>Draaien</dt><dd>Gebruik de voeding per werkstukomwenteling (mm/omw) en de neusradius van de draaiplaat. Vergelijk de schatting met gemeten Ra op het gedraaide oppervlak.</dd></div>
-<div><dt>Frezen</dt><dd>Voor een gefreesd oppervlak kies je eerst het oppervlak (wand of bodem) en de freesgeometrie. Een passende voedingsspoorbenadering gebruikt voeding per tand en hoekradius. De calculator hieronder geldt voor draaien.</dd></div>
-</dl></section>
-  <section class="lab" aria-labelledby="example">
+
+  <section class="reading">
+    <h2>Toepassing bij draaien en frezen</h2>
+    <dl class="sources">
+      <div><dt>Draaien</dt><dd>Gebruik voeding per omwenteling f en neusradius r<sub>ε</sub>. De ideale ruwheid is ongeveer f² / (32 × r<sub>ε</sub>). Bij invoer in mm is de uitkomst in mm. Vermenigvuldig met 1.000 voor µm.</dd></div>
+      <div><dt>Frezen</dt><dd>Bij een afgeronde snijkant gebruikt de module effectieve voeding per omwenteling en neusradius. Voor scherpe eindfrezen (r<sub>ε</sub> = 0) gebruikt ze voeding per tand f<sub>z</sub> en diameter D. De vereenvoudigde scallop-hoogte is f<sub>z</sub>² / (8 × D), met R<sub>a</sub> ≈ een kwart van die hoogte.</dd></div>
+    </dl>
+  </section>
+
+  <section class="reading">
+    <h2>Hoe aanpakken in de praktijk</h2>
+    <p>Bereken de geometrische ruwheid met CAM-data. Voeg een ruwheidsmeting en, waar nodig, live slijtage- en trillingsdata toe om de schatting op je machine te toetsen.</p>
+
+    <h3>1. Volgens het model</h3>
+    <p>De volledige schatting corrigeert de geometrische basis voor materiaal, slijtage en trilling.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Benodigd gegeven</th>
+          <th scope="col">Hoe meten of ophalen</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Voeding f of f<sub>z</sub>, neusradius r<sub>ε</sub> of freesdiameter D</strong></td>
+          <td>Haal voeding uit CAM of CNC en de passende geometrie uit de gereedschapsfiche.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per bewerking of gereedschap</td>
+          <td><strong>Niet-intrusief:</strong> Lees bestaande gegevens uit.</td>
+        </tr>
+        <tr>
+          <td><strong>Live slijtage VB en trilling a<sub>RMS</sub></strong></td>
+          <td>Gebruik de VB-schatting uit het slijtagemodel voor C<sub>tool</sub>. Meet acceleratie-RMS met een accelerometer op het spilhuis voor C<sub>dyn</sub>.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Geen vaste sample rate, RMS per meetvenster</td>
+          <td><strong>Beperkt intrusief:</strong> Als je een accelerometer of andere ontbrekende meetsensor moet bijplaatsen.</td>
+        </tr>
+        <tr>
+          <td><strong>Gemeten ruwheid R<sub>a</sub> (µm)</strong></td>
+          <td>Meet een steekproef met een profilometer. Gebruik de handmatige meting om C<sub>mat</sub> via EMA bij te stellen.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per steekproef</td>
+          <td><strong>Niet-intrusief:</strong> Meet het afgewerkte stuk buiten de machine.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>2. Praktische benadering</h3>
+    <p>Met CAM en gereedschapsgegevens kun je een geometrische voorspelling maken. Een eenvoudige trillingsmeting kan helpen om veranderingen te signaleren.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Wat wil je benaderen?</th>
+          <th scope="col">Praktisch alternatief (proxy)</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Voorspelling vóór de snede</strong></td>
+          <td>Bereken de geometrische R<sub>a</sub> uit CAM-voeding en gereedschapsgeometrie. Laat slijtage- en trillingscorrecties buiten de berekening (C<sub>tool</sub> = 1 en C<sub>dyn</sub> = 1).</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per berekening</td>
+          <td><strong>Niet-intrusief:</strong> Gebruik bestaande CAM-gegevens zonder sensoren.</td>
+        </tr>
+        <tr>
+          <td><strong>Indicatie van plots veranderende ruwheid</strong></td>
+          <td>Volg acceleratie-RMS met een magneetaccelerometer. Een trillingstoename is een aanleiding voor een oppervlaktemeting en geeft op zichzelf geen R<sub>a</sub>.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>RMS per meetvenster</td>
+          <td><strong>Beperkt intrusief:</strong> Tijdelijke montage op het spilhuis.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Vergelijk meetopstellingen: <a href="bronnen.html#box-ruwheid">Sensorbox</a> · <a href="bronnen.html#box-cnc-ruwheid">Sensorbox + machinedata</a> · <a href="bronnen.html#box-cnc-operator-ruwheid">Sensorbox + machinedata + operatorfeedback</a>.</p>
+  </section>
+
+  <section class="reading">
+    <h2>Hoe het model werkt (in het kort)</h2>
+    <p>Voeding + gereedschapsgeometrie → geometrische basis → voorspelde R<sub>a</sub> na correctie voor materiaal C<sub>mat</sub>, slijtage C<sub>tool</sub> en trilling C<sub>dyn</sub>. <strong>R<sub>a</sub> = R<sub>a,geom</sub> × C<sub>mat</sub> × C<sub>tool</sub> × C<sub>dyn</sub></strong>.</p>
+    <p>Controleer de eenheden bij koppeling aan de huidige Python-module. Bij een positieve neusradius levert de functie de geometrische waarde in mm, terwijl de modeluitvoer µm vermeldt. Het draaivoorbeeld hieronder rekent wel om naar µm.</p>
+    <h3>Kalibratielus</h3>
+    <p>Voer één of twee metingen met een ruwheidsmeter in om C<sub>mat</sub> via EMA bij te stellen voor deze combinatie. Vergelijk daarna voorspelling en meting op een afzonderlijk stuk.</p>
+    <div role="region" class="lab" aria-labelledby="example">
     <div class="lab-controls">
-      <h2 id="example">Probeer het met twee waarden</h2>
+      <h3 id="example">Reken een draaivoorbeeld door</h3>
       <form id="ra">
         <label for="feed">Voeding per omwenteling <span>mm/omw</span></label>
         <input id="feed" type="text" inputmode="decimal" value="0,20" autocomplete="off">
@@ -41,47 +127,39 @@
       <canvas id="chart" role="img" aria-label="Schematisch profiel met voedingssporen"></canvas>
       <figcaption>Schematische doorsnede. De hoogte is uitvergroot. Verdubbel de voeding bij dezelfde radius en de ideale Ra wordt vier keer zo groot.</figcaption>
     </figure>
+  </div>
   </section>
+
   <section class="reading">
-    <h2>Wat voegt meten op je eigen machine toe?</h2>
-    <p>Stel dat je draait met een voeding van 0,20 mm/omw en een neusradius van 0,80 mm. De ideale Ra is dan <strong>1,56 µm berekend</strong>. Op vergelijkbare proefstukken vind je gemiddeld <strong>2,00 µm gemeten</strong>.</p>
-    <p>In dit vaste voorbeeld ligt de gemeten ruwheid ongeveer 28% hoger. De verhouding 2,00 / 1,56 ≈ <strong>1,28</strong> geeft een eerste correctiefactor voor deze opstelling. Materiaal, machine, gereedschap en opspanning kunnen allemaal bijdragen aan het verschil.</p>
-    <details><summary>Welke factor stelt het Sirris-model bij?</summary>
-      <p>Het model vermenigvuldigt de geometrische Ra met factoren voor materiaal, slijtage en trilling. Na een ruwheidsmeting deelt het de gemeten Ra door de geometrische Ra én door de twee factoren voor slijtage en trilling. Het stelt de materiaalfactor geleidelijk bij richting die uitkomst.</p>
-      <p>Als de slijtage- en trillingsfactor beide 1 zijn, is 1,28 in dit voorbeeld de doelwaarde voor de materiaalfactor. De software bewaart die per materiaal. Noteer daarom bij welke machine en opstelling ze werd bepaald.</p>
-    </details>
-  </section>
-  <section class="reading">
-    <h2>Hoe aanpakken in de praktijk?</h2>
-    <ol>
-      <li><strong>Kies één bewerking.</strong> Noteer de gewenste Ra, machine, materiaal, opspanning, snijplaat en neusradius.</li>
-      <li><strong>Maak een proefreeks.</strong> Varieer de voeding binnen het afgesproken werkbereik. Herhaal dezelfde instelling enkele keren om de spreiding te zien. Noteer per stuk de voeding en de berekende Ra.</li>
-      <li><strong>Meet de afwerking.</strong> Meet met een ruwheidsmeter op hetzelfde vlak en in dezelfde richting. Koppel de waarde aan het stuk-ID. Noteer ook slijtage en eventuele trillingsmetingen.</li>
-      <li><strong>Bepaal de correctie.</strong> Bereken per proefstuk de verhouding tussen gemeten en berekende Ra. Liggen de verhoudingen dicht bij elkaar, dan kun je hun gemiddelde als eerste gezamenlijke factor gebruiken. Bij grote spreiding onderzoek je eerst de verschillen tussen de proeven.</li>
-      <li><strong>Toets op nieuwe stukken.</strong> Houd de factor vast. Noteer per nieuw stuk de geometrische voorspelling en de voorspelling mét correctie. Meet daarna de Ra. Vergelijk voor beide voorspellingen de gemiddelde absolute afwijking in µm. De kleinste afwijking laat zien welke aanpak op deze reeks beter voorspelt.</li>
-    </ol>
-  </section>
-  <section class="reading">
-    <h2>Waar haal je de invoer?</h2>
-    <dl class="sources">
-      <div><dt>Voeding per omwenteling <span>CNC of instelblad</span></dt><dd>Lees de voeding uit de CNC als de voedingsmodus en eenheid bekend zijn. Je kunt ze ook overnemen van het programma of instelblad. Controleer welke voeding tijdens de snede gold.</dd></div>
-      <div><dt>Neusradius <span>Gereedschapsfiche</span></dt><dd>Neem de radius van de gemonteerde snijplaat uit de fiche of gereedschapsdatabase. Beide invoerwaarden komen uit de bewerkingsinstellingen. Voor de berekening is dus geen extra sensor nodig.</dd></div>
-      <div><dt>Werkelijke Ra <span>Aparte meting</span></dt><dd>Meet met een ruwheidsmeter op het bewerkte oppervlak. Noteer stuk, meetrichting en instellingen. Vergelijk die waarde met de schatting voor dezelfde snede.</dd></div>
-    </dl>
-    <details><summary>Formule en toepassingsgrenzen</summary>
-      <p><strong>Ra (µm) = 1000 × f² / (32 × r)</strong>, met f in mm/omw en r in mm.</p>
-      <p>Deze geometrische benadering geldt voor draaien met een geschikte, afgeronde snijkant. Slijtage, trilling en materiaal kunnen het gemeten oppervlak beïnvloeden. Gebruik een proefstuk en ruwheidsmeting om te beoordelen of een instelling de gevraagde afwerking haalt.</p>
-    </details>
-  
-    <h3>Wat kan jouw meetopstelling?</h3>
-    <dl class="sources">
-      <div><dt>Sensorbox <span class="model-status missing">Niet mogelijk</span></dt><dd>De box mist voeding per omwenteling en neusradius. Daardoor kun je de ideale Ra niet berekenen. <a href="bronnen.html#box-ruwheid" aria-label="Bekijk deze meetopstelling: Sensorbox">Bekijk deze meetopstelling</a></dd></div>
-      <div><dt>Sensorbox + machinedata <span class="model-status estimate">Schatting</span></dt><dd>Met CNC-voeding in mm/omw en de actuele neusradius bereken je de ideale Ra. De werkelijke Ra vraagt een oppervlaktemeting. <a href="bronnen.html#box-cnc-ruwheid" aria-label="Bekijk deze meetopstelling: Sensorbox + machinedata">Bekijk deze meetopstelling</a></dd></div>
-      <div><dt>Sensorbox + machinedata + operatorfeedback <span class="model-status estimate">Schatting</span></dt><dd>Bereken Ra uit voeding en neusradius. Laat de operator enkele gedraaide stukken nameten, bepaal de correctiefactor en toets die op nieuwe stukken. <a href="bronnen.html#box-cnc-operator-ruwheid" aria-label="Bekijk deze meetopstelling: Sensorbox + machinedata + operatorfeedback">Bekijk deze meetopstelling</a></dd></div>
-    </dl>
+    <h2>Wat doe je met het resultaat?</h2>
+    <ul>
+      <li>Als de voorspelling boven de eis ligt, toets een andere voeding of gereedschapsgeometrie op een proefstuk.</li>
+      <li>Als gemeten ruwheid slechter wordt terwijl de geometrie gelijk blijft, inspecteer de snijkant en vergelijk trillingsniveaus.</li>
+      <li>Als de afwijking tussen model en meter systematisch is, kalibreer C<sub>mat</sub> en controleer op een nieuw stuk.</li>
+    </ul>
   </section>
 </main>
 <script src="gids.js"></script>
-<footer class="wrap">COOCK+ · VIVES en Sirris</footer>
+<footer class="wrap project-footer">
+  <div>
+    <p>COOCK+ · 4.0 Maturiteitsversnelling</p>
+    <div class="project-logos">
+      <a href="https://www.vives.be/nl/onderzoek/mechatronics-predictive-ai-digital-shift/40-maturiteitsversnelling">
+        <img src="assets/vives.png" alt="Hogeschool VIVES" width="160" height="90" loading="lazy">
+      </a>
+      <a href="https://www.sirris.be/en">
+        <img src="assets/sirris.svg" alt="Sirris" width="140" height="27" loading="lazy">
+      </a>
+    </div>
+  </div>
+  <div>
+    <p>Met steun van</p>
+    <div class="project-logos">
+      <a href="https://www.vlaio.be/nl">
+        <img src="assets/vlaio.png" alt="VLAIO" width="144" height="56" loading="lazy">
+      </a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
