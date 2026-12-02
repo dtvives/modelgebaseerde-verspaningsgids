@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Machineconditie | Verspaningsgids</title>
+  <title>Machineconditie (Spil &amp; Lagers) | Verspaningsgids</title>
   <link rel="stylesheet" href="gids.css">
 </head>
 <body>
@@ -14,39 +14,65 @@
     <a href="bronnen.html">Modellen per meetopstelling</a>
   </div>
 </nav></header>
-<main class="wrap"><section class="hero detail"><p class="eyebrow">Procesbewaking · Machineconditie</p><h1>Verandert de conditie van spil of lager?</h1><p class="intro">Een inspectie plannen op basis van een veranderende trillingstrend. Een diagnose vraagt meer informatie dan een trendmelding.</p></section>
-<section class="reading"><h2>Toepassing bij draaien en frezen</h2>
-<dl class="sources">
-<div><dt>Draaien</dt><dd>Volg bijvoorbeeld het lager van de werkstukspil. Vergelijk dezelfde toerentalband, opspanning en belasting, of herhaal een vaste onbelaste proefloop.</dd></div>
-<div><dt>Frezen</dt><dd>Volg bijvoorbeeld het lager van de freesspil bij een vaste proefloop. Registreer bij metingen in snede ook houder en tandenaantal. Tandpassage kan zelf een piek in het spectrum veroorzaken.</dd></div>
-</dl></section>
-<section class="lab" data-model="machineconditie" aria-label="Vergelijk vier opeenvolgende proeflopen">
-  <div class="lab-controls"><h2>Vergelijk vier opeenvolgende proeflopen</h2><p>Kies welke fictieve trillingsmetingen je vergelijkt. Sensorpositie en meetband blijven gelijk.</p>
+<main class="wrap">
+  <header class="hero detail">
+    <ul class="model-tags" aria-label="Modelkenmerken" role="list">
+      <li class="tag">Dynamiek &amp; Stabiliteit</li>
+      <li class="tag">Draaien en frezen</li>
+      <li class="tag">Maturiteitsniveau 2–3</li>
+    </ul>
+    <h1>Machineconditie (Spil &amp; Lagers)</h1>
+    <p class="intro">Verandert de conditie van spil of lager?</p>
+  </header>
+
+  <section class="reading">
+    <h2>Waarom dit van belang is</h2>
+    <p>Een stijgende trillingstrend helpt een inspectie plannen vóór een storing. Met lagerfrequenties kun je gericht zoeken naar een mogelijke schadeplaats.</p>
+  </section>
+
+  <section class="reading">
+    <h2>Toepassing bij draaien en frezen</h2>
+    <dl class="sources">
+      <div><dt>Draaien</dt><dd>Vergelijk proeflopen van de hoofdspil bij dezelfde snelheid, opspanning en werkstukbelasting.</dd></div>
+      <div><dt>Frezen</dt><dd>Vergelijk proeflopen bij dezelfde spil- en houderconfiguratie. Scheid tandpassage tijdens de snede van trillingen tijdens een vaste proefloop.</dd></div>
+    </dl>
+  </section>
+
+  <section class="reading">
+    <h2>Hoe het model werkt (in het kort)</h2>
+    <p>Acceleratie-RMS + spiltoerental → geschatte trillingssnelheid v<sub>RMS</sub> in mm/s → indicatieve ISO 10816-zones en een lineaire trend naar de ingestelde grens (RUL). De code benadert v<sub>RMS</sub> door acceleratie-RMS te delen door 2π × spilfrequentie en om te rekenen naar mm/s. Gebruik voor beoordeling een passende meetband en toets de toepasselijkheid van <a href="https://www.iso.org/standard/89922.html">ISO 20816-3</a> op je machine.</p>
+    <p>Uit lagergeometrie en toerental volgen BPFO (buitenring) en BPFI (binnenring). De modelcode vergelijkt f<sub>dom</sub> met frequenties uit vaste standaardwaarden voor het lager. Bereken voor diagnose de frequenties opnieuw met de echte lagergeometrie, beoordeel het spectrum en bevestig een vermoeden met inspectie.</p>
+    <h3>Kalibratielus</h3>
+    <p>Er is geen EMA- of RLS-kalibratie na losse handmetingen. Bouw een referentiereeks op bij vaste proefcondities en toets trend en interventiegrens tegen onderhoudsbevindingen.</p>
+    <div role="region" class="lab" data-model="machineconditie" aria-label="Vergelijk vier opeenvolgende proeflopen">
+  <div class="lab-controls"><h3>Vergelijk vier opeenvolgende proeflopen</h3><p>Kies welke fictieve trillingsmetingen je vergelijkt. Sensorpositie en meetband blijven gelijk.</p>
     <form><label for="v0">Reeks</label>
 <select id="v0"><option>Vast toerental · 3000 omw/min</option><option>Wisselend · 3000 tot 6000 omw/min</option></select></form>
     <output class="trial-result" aria-live="polite"></output>
   </div>
   <figure><canvas aria-label="Grafiek van het rekenvoorbeeld" role="img"></canvas><figcaption></figcaption></figure>
-</section>
-<script defer src="proeven.js"></script>
-<section class="reading"><h2>Welke gegevens heb je nodig?</h2><p><strong>Invoer.</strong> Voor de trend: trillingssnelheid RMS in mm/s van een geschikte sensor, of bandbegrensde integratie van gekalibreerde accelerometerdata. Noteer montage, richting, toerental, belasting en meetband. Voor lagerfrequenties ook aantal rolelementen, diameter van rolelement en steekcirkel en contacthoek uit de lagerfiche. Gebruik werkelijk toerental uit CNC of tachometer. Voor tijd tot een grens: vergelijkbare historische vensters, verlopen draaiuren en een onderbouwde interventiegrens.</p>
-    <h3>Wat kan jouw meetopstelling?</h3>
-    <dl class="sources">
-      <div><dt>Sensorbox <span class="model-status direct">Direct bruikbaar</span></dt><dd>Bij vaste sensormontage kun je veranderingen in trillingsniveau volgen. Vergelijk proeflopen bij dezelfde belasting. <a href="bronnen.html#box-machineconditie" aria-label="Bekijk deze meetopstelling: Sensorbox">Bekijk deze meetopstelling</a></dd></div>
-      <div><dt>Sensorbox + machinedata <span class="model-status direct">Direct bruikbaar</span></dt><dd>Vergelijk trilling bij hetzelfde toerental en dezelfde belasting. Zo kun je per bedrijfstoestand een alarm instellen. <a href="bronnen.html#box-cnc-machineconditie" aria-label="Bekijk deze meetopstelling: Sensorbox + machinedata">Bekijk deze meetopstelling</a></dd></div>
-      <div><dt>Sensorbox + machinedata + operatorfeedback <span class="model-status direct">Direct bruikbaar</span></dt><dd>Volg trilling bij gelijk toerental en gelijke belasting. Koppel een alarm aan wat de operator bij inspectie aantreft. <a href="bronnen.html#box-cnc-operator-machineconditie" aria-label="Bekijk deze meetopstelling: Sensorbox + machinedata + operatorfeedback">Bekijk deze meetopstelling</a></dd></div>
-    </dl>
+</div>
   </section>
-<section class="reading"><h2>Wat voegt meten op je eigen machine toe?</h2><p>Een eigen referentiereeks toont de normale variatie per toerental en belasting. Stel dat bij dezelfde proefloop de trillingssnelheid van 2,0 naar 3,0 mm/s RMS stijgt. Dat is een stijging van <strong>50%</strong> en een reden om montage en conditie te controleren. Voor een lagerdiagnose heb je aanvullende aanwijzingen nodig.</p></section>
-<section class="reading"><h2>Hoe aanpakken in de praktijk?</h2><ol><li>Leg meetpunt, richting, frequentieband, toerental en bedrijfstoestand vast. Verzamel meerdere referentiemetingen bij bekende goede toestand.</li><li>Volg de trend bij vergelijkbare proeflopen. Herhaal een afwijkende meting na controle van sensor en montage. Gebruik bij een vermoeden van lagerschade de lagergeometrie en werkelijke snelheid om het spectrum te onderzoeken.</li><li>Leg waarschuwingen uit een volgende periode naast inspecties en onderhoudsbevindingen. Tel ook meldingen zonder gevonden defect. Een voorspelling van resterende draaiuren vraagt bovendien historische trajecten met een gekend eindpunt.</li></ol></section>
-<section class="reading">
-  <details><summary>Formule en toepassingsgrenzen</summary>
-    <p><strong>Trendhelling = verandering van trillingsniveau / verstreken draaiuren</strong></p>
-    <p>Gebruik vergelijkbare proeflopen en dezelfde meetband. Van 2,0 naar 3,0 mm/s RMS over 100 draaiuren geeft gemiddeld 0,01 (mm/s) per draaiuur. Gebruik bij meerdere meetpunten een trendlijn en bekijk de spreiding.</p>
-    <p>Bij een stabiele stijgende trend geeft (interventiegrens − huidig niveau) / trendhelling een schatting van de draaiuren tot die grens. De grens en de trend moeten bij dit meetpunt en deze bedrijfstoestand passen. Een voorspelde grensoverschrijding vraagt een inspectie om het mechanisme te bepalen.</p>
-  </details>
-</section>
-<p><a href="index.html">Terug naar alle modellen</a></p></main>
+
+  <section class="reading">
+    <h2>Benodigde data en proxy’s</h2>
+    <dl class="sources">
+      <div><dt>Ideaal scenario</dt><dd>Meet met een gekalibreerde accelerometer op het spilhuis, in het kHz-bereik voor lagerbewaking. Verwerk de golfvorm aan de machine met een FFT en lever RMS en f<sub>dom</sub> aan. Gebruik echt toerental uit CNC of tachometer en haal aantal rolelementen, diameters en contacthoek uit de lagerfiche.</dd></div>
+      <div><dt>Sensorbox of beperkte data</dt><dd>Een accelerometer op een vast meetpunt kan zonder CNC-koppeling een relatieve trend tonen als je dezelfde proefloop herhaalt. Zonder werkelijke snelheid en exacte lagergeometrie blijft de lagerdiagnose onzeker.</dd></div>
+    </dl>
+    <p>Vergelijk meetopstellingen: <a href="bronnen.html#box-machineconditie">Sensorbox</a> · <a href="bronnen.html#box-cnc-machineconditie">Sensorbox + machinedata</a> · <a href="bronnen.html#box-cnc-operator-machineconditie">Sensorbox + machinedata + operatorfeedback</a>.</p>
+  </section>
+
+  <section class="reading">
+    <h2>Wat doe je met het resultaat?</h2>
+    <ul>
+      <li>Als de trend stijgt bij dezelfde proefloop, controleer montage, herhaal de meting en plan zo nodig inspectie.</li>
+      <li>Als een spectrumpiek overeenkomt met BPFO of BPFI, toets die aanwijzing met een gerichte lagerinspectie.</li>
+      <li>Als de voorspelde grens snel dichterbij komt, vergelijk met werkelijk gemeten draaiuren en onderhoudshistorie voordat je de interventie plant.</li>
+    </ul>
+  </section>
+</main>
+<script defer src="proeven.js"></script>
 <footer class="wrap">COOCK+ · VIVES en Sirris</footer>
 </body>
 </html>

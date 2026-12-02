@@ -24,6 +24,8 @@ nav a:hover, nav a[aria-current] { text-decoration: underline; text-underline-of
 .eyebrow { text-transform: uppercase; letter-spacing: .11em; font-size: .78rem; font-weight: 750; color: var(--green); }
 h1, h2, h3, p { margin: 0; }
 h1 { font-family: "Instrument Serif", Georgia, serif; font-weight: 500; font-size: clamp(2.65rem, 7vw, 5.2rem); line-height: 1.02; letter-spacing: -.045em; margin-block: 12px 18px; }
+.detail h1 { overflow-wrap: anywhere; }
+.detail h1 { overflow-wrap: anywhere; }
 h2 { font-size: clamp(1.23rem, 2.5vw, 1.6rem); line-height: 1.2; }
 h3 { font-size: 1.17rem; line-height: 1.25; }
 .intro { max-width: 58ch; font-size: clamp(1rem, 2vw, 1.2rem); color: var(--muted); }
@@ -33,6 +35,9 @@ h3 { font-size: 1.17rem; line-height: 1.25; }
 .card { padding: 22px; border: 1px solid var(--line); border-radius: 12px; background: #fffefa; display: grid; align-content: start; gap: 8px; }
 .featured .card { background: var(--tint); }
 .tag { color: var(--green); font-size: .82rem; }
+.model-tags { display: flex; flex-wrap: wrap; gap: .4rem .65rem; margin: 0; padding: 0; list-style: none; }
+.model-tags .tag { padding: .2rem .6rem; border-radius: 6px; background: var(--tint); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .input, .caption, figcaption { color: var(--muted); font-size: .9rem; }
 .button { justify-self: start; text-decoration: none; color: white; background: var(--green); padding: 8px 12px; margin-top: 7px; border-radius: 6px; }
 .button:hover { background: #123c30; }
@@ -50,6 +55,8 @@ output { display: block; font-size: clamp(1.8rem, 4vw, 2.8rem); color: var(--gre
 figure { margin: 0; background: var(--tint); display: grid; align-content: center; gap: 12px; }
 canvas { width: 100%; height: 190px; display: block; }
 .reading { margin-block: 40px; max-width: 820px; }
+.reading > :is(p, h3, .lab), .section-heading > p { margin-top: .75rem; }
+.reading li + li { margin-top: .4rem; }
 .sources { margin-top: 15px; }
 .sources div { padding-block: 12px; border-bottom: 1px solid var(--line); }
 dt { font-weight: 750; }
@@ -59,6 +66,10 @@ details { padding: 12px 15px; background: #fffefa; border: 1px solid var(--line)
 summary { cursor: pointer; font-weight: 650; }
 details p { margin-top: 10px; }
 footer { border-top: 1px solid var(--line); padding-block: 18px 28px; margin-top: 32px; font-size: .85rem; color: var(--muted); }
+.project-footer { display: flex; flex-wrap: wrap; gap: 16px clamp(24px, 6vw, 72px); }
+.project-logos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.project-logos a { display: grid; place-items: center; min-height: 90px; padding-inline: 12px; background: #fff; border-radius: 6px; }
+.project-logos img { display: block; max-width: 100%; height: auto; }
 @media (max-width: 720px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lab { grid-template-columns: 1fr; }
@@ -71,10 +82,18 @@ select { font: inherit; width: 100%; padding: 8px; border: 1px solid #80948a; bo
 
 .source-matrix { overflow-x: auto; margin-block: 18px; }
 .source-matrix table { width: 100%; min-width: 62rem; border-spacing: 0; table-layout: fixed; }
+.table-scroll-hint { display: none; color: var(--muted); font-size: .9rem; }
+@media (max-width: 1032px) {
+  .table-scroll-hint { display: block; }
+}
 .source-matrix caption { text-align: left; font-weight: 700; margin-bottom: .6rem; }
 .source-matrix th, .source-matrix td { padding: .65rem .45rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); font-size: .9rem; overflow-wrap: break-word; }
 .source-matrix thead th { background: var(--tint); }
 .source-matrix th:first-child { position: sticky; left: 0; width: 8rem; background: #fffefa; border-right: 1px solid var(--line); }
+.model-comparison th:first-child { width: 9.5rem; }
+@media (max-width: 375px) {
+  .source-matrix th:first-child { position: static; }
+}
 .source-matrix details { background: transparent; border: 0; padding: 0; }
 .source-matrix summary { font-weight: 500; }
 .source-matrix details[open] p { color: var(--muted); }

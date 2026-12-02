@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gereedschapsslijtage | Verspaningsgids</title>
+  <title>Gereedschapsslijtage (VB &amp; RUL) | Verspaningsgids</title>
   <link rel="stylesheet" href="gids.css">
 </head>
 <body>
@@ -14,14 +14,37 @@
     <a href="bronnen.html">Modellen per meetopstelling</a>
   </div>
 </nav></header>
-<main class="wrap"><section class="hero detail"><p class="eyebrow">Kwaliteit · Gereedschapsslijtage</p><h1>Hoe ver is deze snijkant versleten?</h1><p class="intro">Een inspectie of wissel plannen. Toon slijtage van de huidige snijkant in mm, verwachte totale standtijd in minuten en resterende tijd als drie afzonderlijke uitkomsten.</p></section>
-<section class="reading"><h2>Toepassing bij draaien en frezen</h2>
-<dl class="sources">
-<div><dt>Draaien</dt><dd>Volg één snijkant van de draaiplaat. Registreer voeding in mm/omw, werkstukdiameter, snijsnelheid en effectieve snijtijd. Meet de flank bij elke inspectie op dezelfde plaats.</dd></div>
-<div><dt>Frezen</dt><dd>Identificeer de tanden of wisselplaten afzonderlijk. Registreer voeding in mm/tand en axiale en radiale ingreep. Leg vooraf vast of de meest versleten tand het wisselmoment bepaalt. Kalibreer de standtijdcoëfficiënten per bewerking.</dd></div>
-</dl></section>
-<section class="lab" data-model="slijtage" aria-label="Leg een inspectie naast de voorspelling">
-  <div class="lab-controls"><h2>Leg een inspectie naast de voorspelling</h2><p>Kies het inspectiemoment voor dezelfde snijkant en vul de gemeten flankbreedte in. De voorspellingen in de grafiek zijn fictief.</p>
+<main class="wrap">
+  <header class="hero detail">
+    <ul class="model-tags" aria-label="Modelkenmerken" role="list">
+      <li class="tag">Standtijd &amp; Slijtage</li>
+      <li class="tag">Draaien en frezen</li>
+      <li class="tag">Maturiteitsniveau 1–3</li>
+    </ul>
+    <h1>Gereedschapsslijtage (VB &amp; RUL)</h1>
+    <p class="intro">Wanneer is deze snijkant aan vervanging toe?</p>
+  </header>
+
+  <section class="reading">
+    <h2>Waarom dit van belang is</h2>
+    <p>Een wissel op het juiste moment voorkomt afkeur door een versleten snijkant en spaart bruikbare standtijd. Volg daarom zowel flankslijtage VB als de geschatte resterende standtijd (RUL).</p>
+  </section>
+
+  <section class="reading">
+    <h2>Toepassing bij draaien en frezen</h2>
+    <dl class="sources">
+      <div><dt>Draaien</dt><dd>Volg effectieve snijtijd en VB per wisselplaathoek. Registreer snijsnelheid, voeding per omwenteling en snedediepte.</dd></div>
+      <div><dt>Frezen</dt><dd>Registreer voeding per tand, ingreep en snijtijd. Inspecteer de tanden afzonderlijk zodat één ongelijk versleten tand zichtbaar blijft.</dd></div>
+    </dl>
+  </section>
+
+  <section class="reading">
+    <h2>Hoe het model werkt (in het kort)</h2>
+    <p><strong>1.</strong> Netto actief vermogen en snijsnelheid → tangentiële snijkracht → vermogensindex SI<sub>P</sub> = F<sub>c,live</sub> / F<sub>c,0</sub> bij een scherpe referentiesnede. <strong>2.</strong> Het Usui-model voorspelt slijtagegroei. Een Kalmanfilter combineert die voorspelling met de uit SI<sub>P</sub> geschatte VB als die beschikbaar is. <strong>3.</strong> Het Taylor-model schat totale standtijd en resterende tijd tot de VB-grens.</p>
+    <h3>Kalibratielus</h3>
+    <p>Met één of twee microscoopmetingen van VB en bijbehorende snijtijd kun je de Taylor-curve bijstellen. De functie heet RLS in de code, maar werkt in de huidige 1D-implementatie met EMA op coëfficiënt C. Exponent n blijft vast. Toets de aangepaste curve op andere snijkanten.</p>
+    <div role="region" class="lab" data-model="slijtage" aria-label="Leg een inspectie naast de voorspelling">
+  <div class="lab-controls"><h3>Leg een inspectie naast de voorspelling</h3><p>Kies het inspectiemoment voor dezelfde snijkant en vul de gemeten flankbreedte in. De voorspellingen in de grafiek zijn fictief.</p>
     <form><label for="v0">Snijtijd (min)</label>
 <select id="v0"><option>20</option><option>40</option><option>60</option></select>
 <label for="v1">Gemeten VB (mm)</label>
@@ -29,26 +52,28 @@
     <output class="trial-result" aria-live="polite"></output>
   </div>
   <figure><canvas aria-label="Grafiek van het rekenvoorbeeld" role="img"></canvas><figcaption></figcaption></figure>
-</section>
-<script defer src="proeven.js"></script>
-<section class="reading"><h2>Welke gegevens heb je nodig?</h2><dl class="sources"><div><dt>Slijtage-index uit kracht</dt><dd>Actief vermogen tijdens snijden en een vergelijkbare nullastmeting in W uit vermogensmeter of gevalideerde CNC-vermogenswaarde. Snijsnelheid uit toerental en diameter. Bereken tangentiële kracht. Vergelijk met een scherpe snijkant via referentieproef of Kienzle-referentie Fc₀ = kc1 × b × h^(1−mc) met spaanbreedte en -dikte in mm en materiaalcoëfficiënten. Een dynamometer kan de kracht onafhankelijk toetsen.</dd></div><div><dt>Indirecte VB en slijtageverloop</dt><dd>Zet krachtverhouding SI_P = Fc/Fc₀ met gekalibreerde slijtagecoëfficiënten om naar VB. De Usui-route schat slijtagegroei uit contactspanning, glijsnelheid, snijtemperatuur en materiaalparameters A/B. Temperatuur en spanning kunnen modelschattingen zijn. Het Kalmanfilter combineert de voorspelling per tijdstap met beschikbare slijtage-informatie en ingestelde ruisvarianties.</dd></div><div><dt>Taylor-standtijd en resterende tijd</dt><dd>Snijsnelheid, voeding, snedediepte en passende C/n/m/p uit standtijdproeven voor dezelfde combinatie. Registreer snijkant-ID, start, effectieve snijtijd, wisselreden en afgesproken VB-grens. De Python-route kan resterende tijd uit het geschatte verbruikte deel van de toegelaten VB afleiden.</dd></div></dl>
-    <h3>Wat kan jouw meetopstelling?</h3>
-    <dl class="sources">
-      <div><dt>Sensorbox <span class="model-status indicator">Alleen indicatie</span></dt><dd>Bij dezelfde snede kan oplopende stroom op slijtage wijzen. De slijtage van de snijkant blijft onbekend. <a href="bronnen.html#box-slijtage" aria-label="Bekijk deze meetopstelling: Sensorbox">Bekijk deze meetopstelling</a></dd></div>
-      <div><dt>Sensorbox + machinedata <span class="model-status indicator">Alleen indicatie</span></dt><dd>Volg snijtijd en belasting per gereedschap. Voor een trend per snijkant moet de CNC ook snijkantwissels registreren. Slijtage schatten vraagt kalibratie. <a href="bronnen.html#box-cnc-slijtage" aria-label="Bekijk deze meetopstelling: Sensorbox + machinedata">Bekijk deze meetopstelling</a></dd></div>
-      <div><dt>Sensorbox + machinedata + operatorfeedback <span class="model-status estimate">Schatting</span></dt><dd>Registreer snijkantwissels en meet de slijtage bij inspectie. Daarmee kun je het verband met belasting en snijtijd ijken en op andere snijkanten toetsen. <a href="bronnen.html#box-cnc-operator-slijtage" aria-label="Bekijk deze meetopstelling: Sensorbox + machinedata + operatorfeedback">Bekijk deze meetopstelling</a></dd></div>
-    </dl>
+</div>
   </section>
-<section class="reading"><h2>Wat voegt meten op je eigen machine toe?</h2><p>Een foto met gekende schaal koppelt de voorspelde flankslijtage (VB) aan de toestand van een echte snijkant. Stel dat het model na 40 minuten snijtijd 0,12 mm voorspelt en je 0,18 mm meet. De onderschatting is 0,06 mm op dat tijdstip. Herhaalde inspecties tonen of die afwijking groeit met de snijtijd.</p></section>
-<section class="reading"><h2>Hoe aanpakken in de praktijk?</h2><ol><li>Volg enkele snijkanten bij dezelfde bewerking. Geef elke snijkant een ID en registreer effectieve snijtijd, snijcondities en wisselreden.</li><li>Meet VB op vaste momenten met dezelfde vergroting, schaal en meetdefinitie. Koppel de inspecties aan de voorspellingen. Gebruik een eerste groep snijkanten om de slijtageparameters af te stemmen.</li><li>Toets op nieuwe snijkanten over hun volledige gebruiksduur. Vergelijk de gemiddelde absolute VB-fout vóór en na afstemming. Voor standtijd vergelijk je ook het voorspelde grensmoment met het interval tussen de laatste inspectie onder en de eerste boven de afgesproken grens.</li></ol></section>
-<section class="reading">
-  <details><summary>Formule en toepassingsgrenzen</summary>
-    <p><strong>Slijtage-index SI = F / F₀</strong></p>
-    <p>F is de tangentiële snijkracht in N. F₀ is de referentiekracht van een scherpe snijkant onder dezelfde snijcondities. Bij 240 N tegenover 200 N is SI = 1,20. Om die verhouding te vertalen naar flank­slijtage VB in mm zijn inspectiemetingen en passende modelcoëfficiënten nodig.</p>
-    <p>Voor de totale standtijd gebruikt de uitgebreide Taylor-relatie T = [C / (Vc × fᵐ × aₚᵖ)]^(1/n). Gebruik snijsnelheid Vc, voeding f en snedediepte aₚ in de eenheden waarvoor C, n, m en p zijn bepaald. T is de verwachte standtijd in minuten voor die combinatie.</p>
-  </details>
-</section>
-<p><a href="index.html">Terug naar alle modellen</a></p></main>
+
+  <section class="reading">
+    <h2>Benodigde data en proxy’s</h2>
+    <dl class="sources">
+      <div><dt>Ideaal scenario</dt><dd>Log actueel actief vermogen en een vergelijkbare leegloopreferentie in W. Werk het model bij op 1 Hz. Haal werkelijke snijsnelheid en snijtijd uit CNC of planning, geometrie en ingreep uit CAM, en registreer VB en wisselmoment per snijkant. Gebruik Taylor-coëfficiënten voor dezelfde combinatie van materiaal en gereedschap.</dd></div>
+      <div><dt>Sensorbox of beperkte data</dt><dd>Zonder actief vermogen draait de live VB-schatting open-loop op het slijtagemodel. Een stroomtang kan binnen één ongewijzigde snede een relatieve trend aanwijzen. Een basis-Taylorraming blijft mogelijk met procesinstellingen, snijtijd en een passende standtijdreferentie.</dd></div>
+    </dl>
+    <p>Vergelijk meetopstellingen: <a href="bronnen.html#box-slijtage">Sensorbox</a> · <a href="bronnen.html#box-cnc-slijtage">Sensorbox + machinedata</a> · <a href="bronnen.html#box-cnc-operator-slijtage">Sensorbox + machinedata + operatorfeedback</a>.</p>
+  </section>
+
+  <section class="reading">
+    <h2>Wat doe je met het resultaat?</h2>
+    <ul>
+      <li>Als VB dicht bij de afgesproken grens komt, inspecteer de snijkant en plan de wissel.</li>
+      <li>Als SI<sub>P</sub> stijgt bij gelijke snede, controleer eerst ingreep en batch en meet daarna de werkelijke VB.</li>
+      <li>Als de RUL bij nieuwe snijkanten telkens te optimistisch is, kalibreer met inspecties en toets de nieuwe wisselgrens op volgende snijkanten.</li>
+    </ul>
+  </section>
+</main>
+<script defer src="proeven.js"></script>
 <footer class="wrap">COOCK+ · VIVES en Sirris</footer>
 </body>
 </html>

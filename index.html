@@ -20,84 +20,240 @@
     <h1>Wat wil je aan je<br class="wide"> machine verbeteren?</h1>
     <p class="intro">Kies een machinevraag. Je ziet welke gegevens je nodig hebt en hoe je de uitkomst op je eigen machine kunt controleren.</p>
   </section>
-  <p><a class="button" href="bronnen.html">Modellen per meetopstelling →</a></p>
-  <section aria-labelledby="ready">
-    <div class="section-heading"><h2 id="ready">Ruwheid en energie doorrekenen</h2></div>
-    <div class="grid featured">  <article class="card">
-    <span class="tag">Kwaliteit · Draaien</span>
-    <h3>Ruwheid bij draaien</h3>
-    <p>Welke ruwheid kan ik verwachten bij deze voeding?</p>
-    <p class="input"><strong>Begin met</strong> Voeding per omwenteling en neusradius</p>
-    <a class="button" href="ruwheid.html">Bekijk ruwheid bij draaien <span aria-hidden="true">→</span></a>
-  </article>
-  <article class="card">
-    <span class="tag">Productie · Draaien en frezen</span>
-    <h3>Energie per stuk</h3>
-    <p>Hoeveel elektriciteit verbruikt de machine per goed stuk?</p>
-    <p class="input"><strong>Begin met</strong> Actief vermogen of energieteller en aantal goede stukken</p>
-    <a class="button" href="energie.html">Bekijk energie per stuk <span aria-hidden="true">→</span></a>
-  </article></div>
+  <p><a class="button" href="#maturiteit">Wat kan ik met mijn huidige data? <span aria-hidden="true">↓</span></a></p>
+
+  <section aria-labelledby="kracht">
+    <div class="section-heading">
+      <h2 id="kracht">Kracht, Vermogen &amp; Efficiëntie</h2>
+      <p>Volg de energie in de snede en bepaal waar productietijd verloren gaat.</p>
+    </div>
+    <div class="grid featured">
+      <article class="card">
+        <span class="tag">Energie · Draaien en frezen</span>
+        <h3>Energie &amp; Specifieke Snijenergie (SEC)</h3>
+        <p>Vraagt deze snede meer energie per mm³ dan normaal?</p>
+        <p class="input"><strong>Begin met</strong> Actief vermogen tijdens de snede en bij leegloop, plus het verspaand volume per seconde.</p>
+        <a class="button" href="energie.html">Bekijk model <span class="visually-hidden">Energie &amp; Specifieke Snijenergie (SEC)</span><span aria-hidden="true"> →</span></a>
+      </article>
+      <article class="card">
+        <span class="tag">Productie · Draaien en frezen</span>
+        <h3>Machinebenutting &amp; OEE</h3>
+        <p>Waar gaat mijn productietijd verloren?</p>
+        <p class="input"><strong>Begin met</strong> Geplande tijd, spiltoerental, leegloopvermogen en stukaantallen.</p>
+        <a class="button" href="machinebenutting.html">Bekijk model <span class="visually-hidden">Machinebenutting &amp; OEE</span><span aria-hidden="true"> →</span></a>
+      </article>
+    </div>
   </section>
-  <section aria-labelledby="more">
-    <div class="section-heading"><h2 id="more">Andere machinevragen</h2></div>
-    <div class="grid">  <article class="card">
-    <span class="tag">Kwaliteit · Draaien en frezen</span>
-    <h3>Gereedschapsslijtage</h3>
-    <p>Wanneer is een snijkant aan vervanging toe?</p>
-    <p class="input"><strong>Begin met</strong> Snijkant-ID, snijtijd en slijtage-inspecties</p>
-    
-  <a class="button" href="slijtage.html">Bekijk gereedschapsslijtage <span aria-hidden="true">→</span></a>
-  </article>
-  <article class="card">
-    <span class="tag">Kwaliteit · Frezen · uitgewerkt voorbeeld</span>
-    <h3>Doorbuiging</h3>
-    <p>Kan gereedschapsbuiging mijn maatafwijking verklaren?</p>
-    <p class="input"><strong>Begin met</strong> Radiale kracht, uitsteek en stijfheid</p>
-    
-  <a class="button" href="doorbuiging.html">Bekijk doorbuiging <span aria-hidden="true">→</span></a>
-  </article>
-  <article class="card">
-    <span class="tag">Procesbewaking · Frezen · uitgewerkt model</span>
-    <h3>Chatter</h3>
-    <p>Is mijn snede stabiel?</p>
-    <p class="input"><strong>Begin met</strong> Snelle trillingsopname, toerental en aantal tanden</p>
-    
-  <a class="button" href="chatter.html">Bekijk chatter <span aria-hidden="true">→</span></a>
-  </article>
-  <article class="card">
-    <span class="tag">Productie · Draaien en frezen</span>
-    <h3>Machinebenutting en OEE</h3>
-    <p>Waar gaat mijn productietijd verloren?</p>
-    <p class="input"><strong>Begin met</strong> Geplande tijd, machinetoestanden en stukaantallen</p>
-    
-  <a class="button" href="machinebenutting.html">Bekijk machinebenutting en oee <span aria-hidden="true">→</span></a>
-  </article>
-  <article class="card">
-    <span class="tag">Procesbewaking · Draaien en frezen</span>
-    <h3>Machineconditie</h3>
-    <p>Verandert de conditie van spil of lager?</p>
-    <p class="input"><strong>Begin met</strong> Vergelijkbare trillingsmetingen en toerental</p>
-    
-  <a class="button" href="machineconditie.html">Bekijk machineconditie <span aria-hidden="true">→</span></a>
-  </article>
-  <article class="card">
-    <span class="tag">Kwaliteit · Draaien en frezen</span>
-    <h3>Materiaalvariatie</h3>
-    <p>Gedraagt deze materiaalbatch zich anders?</p>
-    <p class="input"><strong>Begin met</strong> Batch-ID, vergelijkbare sneden en kracht of akoestische emissie</p>
-    
-  <a class="button" href="materiaalvariatie.html">Bekijk materiaalvariatie <span aria-hidden="true">→</span></a>
-  </article>
-  <article class="card">
-    <span class="tag">Procesbewaking · Draaien en frezen</span>
-    <h3>Afwijkingsdetectie</h3>
-    <p>Welke cyclus wijkt af van normaal?</p>
-    <p class="input"><strong>Begin met</strong> Een geldig signaal en referentiecycli</p>
-    
-  <a class="button" href="afwijkingsdetectie.html">Bekijk afwijkingsdetectie <span aria-hidden="true">→</span></a>
-  </article></div>
+
+  <section aria-labelledby="dynamiek">
+    <div class="section-heading">
+      <h2 id="dynamiek">Dynamiek &amp; Stabiliteit</h2>
+      <p>Maak onderscheid tussen een onstabiele snede en veranderingen aan spil of lager.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <span class="tag">Stabiliteit · Draaien en frezen</span>
+        <h3>Chatter (Stabiliteit)</h3>
+        <p>Is mijn snede stabiel bij dit toerental en deze snedediepte?</p>
+        <p class="input"><strong>Begin met</strong> Een snelle trillingsopname, werkelijk toerental en bij frezen het tandenaantal.</p>
+        <a class="button" href="chatter.html">Bekijk model <span class="visually-hidden">Chatter (Stabiliteit)</span><span aria-hidden="true"> →</span></a>
+      </article>
+      <article class="card">
+        <span class="tag">Onderhoud · Draaien en frezen</span>
+        <h3>Machineconditie (Spil &amp; Lagers)</h3>
+        <p>Verandert de conditie van spil of lager?</p>
+        <p class="input"><strong>Begin met</strong> Herhaalbare trillingsmetingen bij dezelfde montage, belasting en snelheid.</p>
+        <a class="button" href="machineconditie.html">Bekijk model <span class="visually-hidden">Machineconditie (Spil &amp; Lagers)</span><span aria-hidden="true"> →</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="standtijd">
+    <div class="section-heading">
+      <h2 id="standtijd">Standtijd &amp; Slijtage</h2>
+      <p>Volg de snijkant en plan de wissel op basis van standtijd en inspecties.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <span class="tag">Standtijd · Draaien en frezen</span>
+        <h3>Gereedschapsslijtage (VB &amp; RUL)</h3>
+        <p>Wanneer is deze snijkant aan vervanging toe?</p>
+        <p class="input"><strong>Begin met</strong> Snijkant-ID, effectieve snijtijd en microscoopmetingen van flankslijtage.</p>
+        <a class="button" href="slijtage.html">Bekijk model <span class="visually-hidden">Gereedschapsslijtage (VB &amp; RUL)</span><span aria-hidden="true"> →</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="kwaliteit">
+    <div class="section-heading">
+      <h2 id="kwaliteit">Kwaliteit, Materiaal &amp; Procesbewaking</h2>
+      <p>Voorspel ruwheid en maatfouten of onderzoek afwijkingen tijdens de productie.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <span class="tag">Oppervlaktekwaliteit · Draaien en frezen</span>
+        <h3>Oppervlakte&shy;ruwheid (R<sub>a</sub>)</h3>
+        <p>Welke ruwheid kan ik verwachten bij deze voeding?</p>
+        <p class="input"><strong>Begin met</strong> Voeding en gereedschapsgeometrie uit CAM, plus een manuele Rₐ-meting.</p>
+        <a class="button" href="ruwheid.html">Bekijk model <span class="visually-hidden">Oppervlakteruwheid (R<sub>a</sub>)</span><span aria-hidden="true"> →</span></a>
+      </article>
+      <article class="card">
+        <span class="tag">Maatkwaliteit · Draaien en frezen</span>
+        <h3>Doorbuiging (Maatafwijking)</h3>
+        <p>Kan doorbuiging mijn maatafwijking verklaren?</p>
+        <p class="input"><strong>Begin met</strong> Uitsteek, kerndiameter, radiale kracht en stijfheid van de opstelling.</p>
+        <a class="button" href="doorbuiging.html">Bekijk model <span class="visually-hidden">Doorbuiging (Maatafwijking)</span><span aria-hidden="true"> →</span></a>
+      </article>
+      <article class="card">
+        <span class="tag">Materiaal · Draaien en frezen</span>
+        <h3>Materiaalvariatie</h3>
+        <p>Gedraagt deze materiaalbatch zich anders?</p>
+        <p class="input"><strong>Begin met</strong> Batch-ID, dezelfde snede en een referentie voor kracht of akoestische emissie.</p>
+        <a class="button" href="materiaalvariatie.html">Bekijk model <span class="visually-hidden">Materiaalvariatie</span><span aria-hidden="true"> →</span></a>
+      </article>
+      <article class="card">
+        <span class="tag">Procesbewaking · Draaien en frezen</span>
+        <h3>Afwijkingsdetectie (Anomalieën)</h3>
+        <p>Welke cyclus wijkt af van normaal?</p>
+        <p class="input"><strong>Begin met</strong> Een geldig signaalkanaal en normale, vergelijkbare referentiecycli.</p>
+        <a class="button" href="afwijkingsdetectie.html">Bekijk model <span class="visually-hidden">Afwijkingsdetectie (Anomalieën)</span><span aria-hidden="true"> →</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="maturiteit">
+    <div class="section-heading"><h2 id="maturiteit">Wat kan ik met mijn huidige data?</h2></div>
+    <div class="grid">
+      <article class="card">
+        <h3>Niveau 1 · CAM en manuele metingen</h3>
+        <p>Bereken <a href="doorbuiging.html">doorbuiging</a> en geometrische <a href="ruwheid.html">ruwheid</a> zonder live sensoren. Gebruik snijinstellingen en standtijdgegevens voor een <a href="slijtage.html">basis-Taylorraming</a>.</p>
+      </article>
+      <article class="card">
+        <h3>Niveau 2 · VIVES Sensorbox zonder CNC-koppeling</h3>
+        <p>Signaleer <a href="chatter.html">mogelijke chatter</a> met snelle trilling of hoorbaar geluid, volg de <a href="machineconditie.html">trillingstrend van de spil</a> en detecteer <a href="afwijkingsdetectie.html">afwijkende patronen</a>. Schat de <a href="machinebenutting.html">relatieve snijtijd tegenover leegloop</a> met stroom of actief vermogen en gelabelde cycli.</p>
+      </article>
+      <article class="card">
+        <h3>Niveau 3 · Sensorbox en CNC-data of volledige procescontext</h3>
+        <p>Combineer actief vermogen en procesdata voor <a href="energie.html">SEC</a>, <a href="slijtage.html">Kalman-slijtagebewaking</a> en een <a href="materiaalvariatie.html">hardheidsindicatie</a>. Voeg voor volledige <a href="chatter.html">SLD-optimalisatie</a> de gemeten dynamische respons van de opstelling toe.</p>
+      </article>
+    </div>
+    <p><a href="bronnen.html">Bekijk de modellen per meetopstelling →</a></p>
+  </section>
+
+  <section aria-labelledby="modelvergelijking">
+    <div class="section-heading"><h2 id="modelvergelijking">Meetvereisten per model</h2></div>
+    <p class="table-scroll-hint">Schuif de tabel opzij om alle kolommen te bekijken.</p>
+    <div class="source-matrix model-comparison" role="region" aria-labelledby="modelvergelijking" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Model</th>
+            <th scope="col">Cluster</th>
+            <th scope="col">Live sensoren (ideaal)</th>
+            <th scope="col">Machine- / CAM-context</th>
+            <th scope="col">Sample rate</th>
+            <th scope="col">Minimale sensorbox-proxy</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a href="energie.html">Energie &amp; Specifieke Snijenergie (SEC)</a></th>
+          <td>Kracht, Vermogen &amp; Efficiëntie</td>
+          <td>Actief vermogen bij snijden en leegloop</td>
+          <td>Toerental, voeding, gereedschap en ingreep</td>
+          <td>1 Hz</td>
+          <td>Relatieve belastingstrend uit stroom</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="machinebenutting.html">Machine&shy;benutting &amp; OEE</a></th>
+          <td>Kracht, Vermogen &amp; Efficiëntie</td>
+          <td>Actief vermogen bij snijden en leegloop</td>
+          <td>Toerental, voeding, planning en goed/totaal</td>
+          <td>1 Hz</td>
+          <td>Activiteit en geschatte snijtijd uit stroom</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="chatter.html">Chatter (Stabiliteit)</a></th>
+          <td>Dynamiek &amp; Stabiliteit</td>
+          <td>Accelerometer, impacthamer voor SLD</td>
+          <td>Toerental, tanden, ingreep, FRF en snijkrachtcoëfficiënten</td>
+          <td>kHz-golfvorm en edge-FFT</td>
+          <td>Trillingspiek of hoorbare piek via microfoon</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="machineconditie.html">Machineconditie (Spil &amp; Lagers)</a></th>
+          <td>Dynamiek &amp; Stabiliteit</td>
+          <td>Gekalibreerde accelerometer op spilhuis</td>
+          <td>Werkelijk toerental, lagergeometrie en draaiuren</td>
+          <td>kHz-golfvorm en edge-FFT</td>
+          <td>Relatieve trillingstrend bij vaste proefloop</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="slijtage.html">Gereedschaps&shy;slijtage (VB &amp; RUL)</a></th>
+          <td>Standtijd &amp; Slijtage</td>
+          <td>Actief vermogen bij snijden en leegloop</td>
+          <td>Snijsnelheid, voeding, ingreep, snijkant-ID en snijtijd</td>
+          <td>1 Hz</td>
+          <td>Relatieve stroomtrend binnen dezelfde bewerking</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="ruwheid.html">Oppervlakte&shy;ruwheid (R<sub>a</sub>)</a></th>
+          <td>Kwaliteit, Materiaal &amp; Procesbewaking</td>
+          <td>Optioneel accelerometer en VB-inspectie</td>
+          <td>Voeding, radius of diameter, materiaal</td>
+          <td>Geen vaste frequentie</td>
+          <td>Geometrische Rₐ zonder box, trilling als aanvullende indicatie</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="doorbuiging.html">Doorbuiging (Maatafwijking)</a></th>
+          <td>Kwaliteit, Materiaal &amp; Procesbewaking</td>
+          <td>Geen live sensoren</td>
+          <td>Radiale kracht, uitsteek, kerndiameter en stijfheid</td>
+          <td>Geen</td>
+          <td>CAM en manuele maatcontrole, zonder box</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="materiaalvariatie.html">Materiaal&shy;variatie</a></th>
+          <td>Kwaliteit, Materiaal &amp; Procesbewaking</td>
+          <td>Actief vermogen, structuurgebonden AE</td>
+          <td>Snijsnelheid, batch-ID, snijkant en referentiesnede</td>
+          <td>1 Hz vermogen, hoogfrequente AE-acquisitie</td>
+          <td>Relatieve stroom- of trillingstrend per gelabelde snede</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="afwijkingsdetectie.html">Afwijkings&shy;detectie (Anomalieën)</a></th>
+          <td>Kwaliteit, Materiaal &amp; Procesbewaking</td>
+          <td>Minstens één meetkanaal, actief vermogen voor breukheuristiek</td>
+          <td>Referentiecycli, programmafase en gereedschap</td>
+          <td>1 Hz modelupdates</td>
+          <td>Patroonafwijking in stroom of trillings-RMS</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 </main>
-<footer class="wrap">COOCK+ · VIVES en Sirris</footer>
+<!-- VLAIO gebruikt hier het groene sponsorlogo van de officiële VIVES-projectpagina. -->
+<footer class="wrap project-footer">
+  <div>
+    <p>COOCK+ · 4.0 Maturiteitsversnelling</p>
+    <div class="project-logos">
+      <a href="https://www.vives.be/nl/onderzoek/mechatronics-predictive-ai-digital-shift/40-maturiteitsversnelling">
+        <img src="assets/vives.png" alt="Hogeschool VIVES" width="160" height="90" loading="lazy">
+      </a>
+      <a href="https://www.sirris.be/en">
+        <img src="assets/sirris.svg" alt="Sirris" width="140" height="27" loading="lazy">
+      </a>
+    </div>
+  </div>
+  <div>
+    <p>Met steun van</p>
+    <div class="project-logos">
+      <a href="https://www.vlaio.be/nl">
+        <img src="assets/vlaio.png" alt="VLAIO" width="144" height="56" loading="lazy">
+      </a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
