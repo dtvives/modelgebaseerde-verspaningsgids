@@ -39,6 +39,73 @@
   </section>
 
   <section class="reading">
+    <h2>Hoe aanpakken in de praktijk</h2>
+    <p>Voor live bewaking heb je actief vermogen en procesdata nodig. Zonder die meting kun je starten met een standtijdschatting en losse slijtage-inspecties.</p>
+
+    <h3>1. Volgens het model</h3>
+    <p>Met actief vermogen, snijsnelheid en een passende krachtreferentie schat het model flankslijtage (VB) en resterende standtijd (RUL).</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Benodigd gegeven</th>
+          <th scope="col">Hoe meten of ophalen</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Actief vermogen P<sub>c</sub> en leegloop P<sub>c,0</sub> (W)</strong></td>
+          <td>Lees een gevalideerd CNC-signaal uit of gebruik een driefasenvermogens&shy;transducer. Bereken met de snijsnelheid F<sub>c,live</sub> en vergelijk met de krachtreferentie voor SI<sub>P</sub>.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>1 Hz</td>
+          <td><strong>Niet-intrusief:</strong> CNC-uitlezing. <strong>Beperkt intrusief:</strong> installatie in de elektrische kast door een bevoegd elektricien.</td>
+        </tr>
+        <tr>
+          <td><strong>Snijsnelheid, voeding, snedediepte, snijkant-ID en snijtijd</strong></td>
+          <td>Haal snijsnelheid V<sub>c</sub> en effectieve snijtijd uit de CNC. Gebruik CAM voor voeding en ingreep. Registreer elke snijkant en het wisselmoment bij de machine.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Snijtijd bij live updates op 1 Hz, overige gegevens per snede of wissel</td>
+          <td><strong>Niet-intrusief:</strong> Gebruik bestaande data en operatorregistratie.</td>
+        </tr>
+        <tr>
+          <td><strong>Flankslijtage VB (mm)</strong></td>
+          <td>Meet VB periodiek offline met een werkplaatsmicroscoop en koppel de meting aan de effectieve snijtijd om de Taylor-curve bij te stellen.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Periodiek per snijkant</td>
+          <td><strong>Niet-intrusief:</strong> Inspecteer het gereedschap buiten de snede.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>2. Praktische benadering</h3>
+    <p>Met stroom kun je een relatieve trend opvolgen. Een Taylor-raming geeft ook zonder live sensoren een eerste schatting van de standtijd.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Wat wil je benaderen?</th>
+          <th scope="col">Praktisch alternatief (proxy)</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Relatieve slijtagetrend</strong></td>
+          <td>Meet stroom (A) met een opklikbare stroomtang tijdens dezelfde ongewijzigde bewerking. Een stijgende trend is een aanwijzing en levert geen absolute VB.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>1 Hz</td>
+          <td><strong>Niet-intrusief:</strong> Tijdelijk en zonder aanpassing aan de bedrading. Laat plaatsing in de kast uitvoeren door een bevoegd elektricien.</td>
+        </tr>
+        <tr>
+          <td><strong>Standtijd zonder sensoren</strong></td>
+          <td>Gebruik een open-loop Taylor-berekening met CAM-instellingen, effectieve snijtijd en cataloguswaarden voor een passende materiaal-gereedschapscombinatie. Toets de raming met slijtage-inspecties.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per standtijdschatting</td>
+          <td><strong>Niet-intrusief:</strong> Gebruik bestaande procesgegevens.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Vergelijk meetopstellingen: <a href="bronnen.html#box-slijtage">Sensorbox</a> · <a href="bronnen.html#box-cnc-slijtage">Sensorbox + machinedata</a> · <a href="bronnen.html#box-cnc-operator-slijtage">Sensorbox + machinedata + operatorfeedback</a>.</p>
+  </section>
+
+  <section class="reading">
     <h2>Hoe het model werkt (in het kort)</h2>
     <p><strong>1.</strong> Netto actief vermogen en snijsnelheid → tangentiële snijkracht → vermogensindex SI<sub>P</sub> = F<sub>c,live</sub> / F<sub>c,0</sub> bij een scherpe referentiesnede. <strong>2.</strong> Het Usui-model voorspelt slijtagegroei. Een Kalmanfilter combineert die voorspelling met de uit SI<sub>P</sub> geschatte VB als die beschikbaar is. <strong>3.</strong> Het Taylor-model schat totale standtijd en resterende tijd tot de VB-grens.</p>
     <h3>Kalibratielus</h3>
@@ -53,15 +120,6 @@
   </div>
   <figure><canvas aria-label="Grafiek van het rekenvoorbeeld" role="img"></canvas><figcaption></figcaption></figure>
 </div>
-  </section>
-
-  <section class="reading">
-    <h2>Benodigde data en proxy’s</h2>
-    <dl class="sources">
-      <div><dt>Ideaal scenario</dt><dd>Log actueel actief vermogen en een vergelijkbare leegloopreferentie in W. Werk het model bij op 1 Hz. Haal werkelijke snijsnelheid en snijtijd uit CNC of planning, geometrie en ingreep uit CAM, en registreer VB en wisselmoment per snijkant. Gebruik Taylor-coëfficiënten voor dezelfde combinatie van materiaal en gereedschap.</dd></div>
-      <div><dt>Sensorbox of beperkte data</dt><dd>Zonder actief vermogen draait de live VB-schatting open-loop op het slijtagemodel. Een stroomtang kan binnen één ongewijzigde snede een relatieve trend aanwijzen. Een basis-Taylorraming blijft mogelijk met procesinstellingen, snijtijd en een passende standtijdreferentie.</dd></div>
-    </dl>
-    <p>Vergelijk meetopstellingen: <a href="bronnen.html#box-slijtage">Sensorbox</a> · <a href="bronnen.html#box-cnc-slijtage">Sensorbox + machinedata</a> · <a href="bronnen.html#box-cnc-operator-slijtage">Sensorbox + machinedata + operatorfeedback</a>.</p>
   </section>
 
   <section class="reading">

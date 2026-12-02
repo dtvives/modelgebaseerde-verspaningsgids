@@ -39,6 +39,79 @@
   </section>
 
   <section class="reading">
+    <h2>Hoe aanpakken in de praktijk</h2>
+    <p>Kies een trillingsmeting met accelerometer voor live detectie. Een tap-test helpt stabiele freesinstellingen vooraf te voorspellen, terwijl een losse microfoon als eerste controle kan dienen.</p>
+
+    <h3>1. Volgens het model</h3>
+    <p>Het model volgt live trillingen tijdens de snede. Voor de stabiliteitslobben (SLD) gebruikt het ook de dynamische respons van de opstelling.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Benodigd gegeven</th>
+          <th scope="col">Hoe meten of ophalen</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Trillingsgolfvorm en dominante frequentie f<sub>dom</sub></strong></td>
+          <td>Monteer een accelerometer op het spilhuis of de opspanning, gebruik een anti-aliasfilter en bereken f<sub>dom</sub> met een FFT op de meetbox (edge-FFT).</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>kHz voor de golfvorm, FFT per venster</td>
+          <td><strong>Beperkt intrusief:</strong> Magneet-, lijm- of schroefmontage nabij de snijzone.</td>
+        </tr>
+        <tr>
+          <td><strong>Toerental, tandenaantal, diameter en ingreep</strong></td>
+          <td>Lees het werkelijke toerental n uit de CNC. Haal tandenaantal z en diameter uit de gereedschapsfiche en a<sub>e</sub> en a<sub>p</sub> uit CAM. Gebruik n en z voor de tandpasfrequentie (TPF).</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Toerental per meetvenster, geometrie per gereedschap</td>
+          <td><strong>Niet-intrusief:</strong> Lees bestaande CNC- en CAM-data uit.</td>
+        </tr>
+        <tr>
+          <td><strong>Frequentierespons (FRF) en snijkrachtcoëfficiënt k<sub>tc</sub></strong></td>
+          <td>Meet eigenfrequentie, stijfheid en demping met een tap-test met impacthamer en accelerometer nabij de gereedschapstip. Haal k<sub>tc</sub> uit een passende materiaal-gereedschapsreferentie of snijkrachtproef.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per houder en uitsteek</td>
+          <td><strong>Niet-intrusief:</strong> Tijdelijke offline meting per houder en uitsteek, zonder permanente montage.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>2. Praktische benadering</h3>
+    <p>Zonder spilmontage of CNC-koppeling kun je verdachte signalen vinden. De frequentieclassificatie en voorspelde stabiliteitsgrens vragen extra gegevens.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Wat wil je benaderen?</th>
+          <th scope="col">Praktisch alternatief (proxy)</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Live chatterdetectie zonder spilmontage</strong></td>
+          <td>Neem hoorbaar geluid op met een microfoon. Omgevingsgeluid kan de pieken maskeren. Zonder toerental kun je ze niet betrouwbaar onderscheiden van tandpassage.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>kHz, afgestemd op de hoorbare meetband</td>
+          <td><strong>Niet-intrusief:</strong> Plaats de microfoon buiten de machine.</td>
+        </tr>
+        <tr>
+          <td><strong>Tandpasfrequentie zonder CNC-koppeling</strong></td>
+          <td>Gebruik het geprogrammeerde toerental uit de NC-code en het tandenaantal uit de gereedschapsfiche. Toerentaloverrides ontbreken.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per programma of toerentalstap</td>
+          <td><strong>Niet-intrusief:</strong> Lees het programma en de gereedschapsfiche.</td>
+        </tr>
+        <tr>
+          <td><strong>Algemene trillingsbewaking</strong></td>
+          <td>Volg traag gelogde acceleratie-RMS. Dat toont veranderingen in trillingsniveau, maar bevat geen spectrum.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>RMS per meetvenster, trage logging</td>
+          <td><strong>Beperkt intrusief:</strong> Tijdelijke magneetmontage op een vast meetpunt.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Vergelijk meetopstellingen: <a href="bronnen.html#box-chatter">Sensorbox</a> · <a href="bronnen.html#box-cnc-chatter">Sensorbox + machinedata</a> · <a href="bronnen.html#box-cnc-operator-chatter">Sensorbox + machinedata + operatorfeedback</a>.</p>
+  </section>
+
+  <section class="reading">
     <h2>Hoe het model werkt (in het kort)</h2>
     <p><strong>Vooraf voorspellen.</strong> Tap-test → frequentierespons (FRF) van de opstelling en snijkrachtcoëfficiënten → stabiliteitslobbendiagram (SLD) met grenssnedediepte per toerental.</p>
     <p><strong>Live detecteren.</strong> Accelerometer → FFT op de meetbox (edge-FFT) → dominante frequentie f<sub>dom</sub> en trillingsniveau. Vergelijk f<sub>dom</sub> met tandpasfrequentie <strong>TPF = toerental × tanden / 60</strong> en haar harmonischen. Een afwijkende piek is een aanwijzing die je aan de snede toetst.</p>
@@ -55,15 +128,6 @@
   </div>
   <figure><canvas aria-label="Grafiek van het rekenvoorbeeld" role="img"></canvas><figcaption></figcaption></figure>
 </div>
-  </section>
-
-  <section class="reading">
-    <h2>Benodigde data en proxy’s</h2>
-    <dl class="sources">
-      <div><dt>Ideaal scenario</dt><dd>Monteer een accelerometer bij spil of opspanning. Neem golfvormen op in het kHz-bereik met een meetband en anti-aliasfilter afgestemd op de hoogste relevante frequentie. Bereken f<sub>dom</sub> lokaal per venster. Haal toerental uit CNC of tachometer en tandenaantal, diameter en ingreep uit de gereedschapsfiche en CAM. Meet voor SLD ook de FRF met impacthamer en accelerometer.</dd></div>
-      <div><dt>Sensorbox of beperkte data</dt><dd>Een microfoon kan hoorbare chatter oppikken wanneer montage van een accelerometer lastig is. Vergelijk dezelfde snede en beperk omgevingsgeluid. Zonder toerental blijft het onderscheid tussen chatter en tandpassage onzeker. Een trage RMS-log toont alleen hoe sterk het niveau verandert.</dd></div>
-    </dl>
-    <p>Vergelijk meetopstellingen: <a href="bronnen.html#box-chatter">Sensorbox</a> · <a href="bronnen.html#box-cnc-chatter">Sensorbox + machinedata</a> · <a href="bronnen.html#box-cnc-operator-chatter">Sensorbox + machinedata + operatorfeedback</a>.</p>
   </section>
 
   <section class="reading">

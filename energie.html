@@ -39,6 +39,85 @@
   </section>
 
   <section class="reading">
+    <h2>Hoe aanpakken in de praktijk</h2>
+    <p>Bereken SEC met een volledige meting. Gebruik bestaande signalen of tellerstanden als je de machine zo min mogelijk wilt aanpassen.</p>
+
+    <h3>1. Volgens het model</h3>
+    <p>Meet het netto snijvermogen en de materiaalafname om de energie per verspaande mm³ te bepalen.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Benodigd gegeven</th>
+          <th scope="col">Hoe meten of ophalen</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Actief vermogen P<sub>c</sub> en leegloop P<sub>c,0</sub> (W)</strong></td>
+          <td>Lees een gevalideerd CNC-vermogenssignaal uit of gebruik op de hoofdvoeding of spindelaandrijving een driefasenvermogens&shy;transducer die stroom én spanning meet. Meet leegloop bij vergelijkbaar toerental en hulpverbruik.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>1 Hz</td>
+          <td><strong>Niet-intrusief:</strong> CNC-uitlezing. <strong>Beperkt intrusief:</strong> installatie in de elektrische kast door een bevoegd elektricien.</td>
+        </tr>
+        <tr>
+          <td><strong>Spiltoerental n (omw/min) of snijsnelheid V<sub>c</sub></strong></td>
+          <td>Lees uit via een beschikbare CNC-interface, zoals OPC UA, MTConnect of FANUC FOCAS. Zonder CNC-koppeling kun je toerental meten met een externe optische of inductieve sensor.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>1 Hz bij live uitlezing</td>
+          <td><strong>Niet-intrusief:</strong> CNC-uitlezing of tijdelijke externe meting.</td>
+        </tr>
+        <tr>
+          <td><strong>Snijparameters en geometrie</strong></td>
+          <td>Haal bij frezen f<sub>z</sub>, z, a<sub>p</sub>, a<sub>e</sub> en D uit CAM, de gereedschapsfiche of operatorinvoer. Gebruik bij draaien de materiaalafname voor de betreffende draaibewerking.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per bewerking</td>
+          <td><strong>Niet-intrusief:</strong> Gebruik bestaande gegevens.</td>
+        </tr>
+        <tr>
+          <td><strong>Meetvenster en goede stukken</strong></td>
+          <td>Haal cyclusstart en -einde uit de CNC of noteer ze manueel. Tel goedgekeurde stukken in hetzelfde venster.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per meetvenster</td>
+          <td><strong>Niet-intrusief:</strong> Gebruik bestaande signalen of registratie.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>2. Praktische benadering</h3>
+    <p>Zonder actief vermogen kun je een belastingstrend volgen. Een bestaande kWh-meter geeft absolute energie over een afgebakende reeks.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Wat wil je benaderen?</th>
+          <th scope="col">Praktisch alternatief (proxy)</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Relatieve snijbelasting</strong></td>
+          <td>Log RMS-fasestroom met opklikbare stroomtangen (A) binnen dezelfde bewerking. Door de variabele vermogensfactor levert dit geen absolute W, SEC of kWh.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>1 Hz</td>
+          <td><strong>Niet-intrusief:</strong> Tijdelijk en zonder aanpassing aan de bedrading. Laat plaatsing in de kast uitvoeren door een bevoegd elektricien.</td>
+        </tr>
+        <tr>
+          <td><strong>Snijparameters zonder live CNC-data</strong></td>
+          <td>Neem de waarden over uit het NC-programma. Werkelijke voedings- en toerentaloverrides ontbreken.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per programma</td>
+          <td><strong>Niet-intrusief:</strong> Lees het programma uit.</td>
+        </tr>
+        <tr>
+          <td><strong>Energie per goed stuk over een reeks</strong></td>
+          <td>Deel het verschil tussen twee standen van de bestaande kWh-meter door het aantal goede stukken. De teller levert geen SEC per snede.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Bij begin en einde van de reeks</td>
+          <td><strong>Niet-intrusief:</strong> Gebruik de bestaande teller.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Vergelijk meetopstellingen: <a href="bronnen.html#box-energie">Sensorbox</a> · <a href="bronnen.html#box-cnc-energie">Sensorbox + machinedata</a> · <a href="bronnen.html#box-cnc-operator-energie">Sensorbox + machinedata + operatorfeedback</a>.</p>
+  </section>
+
+  <section class="reading">
     <h2>Hoe het model werkt (in het kort)</h2>
     <p>Actief vermogen tijdens de snede en bij leegloop + materiaalafname (MRR) → netto snijvermogen delen door MRR → SEC in J/mm³. <strong>SEC = (P<sub>c</sub> − P<sub>c,0</sub>) / MRR</strong>, met vermogen in W en MRR in mm³/s. Volg het geschatte leegloopaandeel apart binnen een vaste meetgrens, volgens de uitgangspunten van <a href="https://www.iso.org/standard/70035.html">ISO 14955-1</a>.</p>
     <h3>Kalibratielus</h3>
@@ -67,15 +146,6 @@
       <figcaption>De gekleurde oppervlakte stelt het energieverbruik voor. De horizontale lijn geeft het gemiddelde vermogen in dit tijdvak weer.</figcaption>
     </figure>
   </div>
-  </section>
-
-  <section class="reading">
-    <h2>Benodigde data en proxy’s</h2>
-    <dl class="sources">
-      <div><dt>Ideaal scenario</dt><dd>Log actief vermogen P<sub>c</sub> en meet P<sub>c,0</sub> bij vergelijkbaar toerental en hulpverbruik met een geschikte driefasenvermogensmeter of gevalideerd CNC-signaal. Werk het model bij op 1 Hz. Haal toerental en voedingsdata uit de CNC, ingreep en gereedschapsgeometrie uit CAM en de gereedschapsfiche. Voor kWh per goed stuk zijn ook een afgebakend meetvenster en bevestigde goede aantallen nodig.</dd></div>
-      <div><dt>Sensorbox of beperkte data</dt><dd>Met alleen een stroomtang volg je relatieve belasting binnen dezelfde bewerking. De vermogensfactor van een CNC-spil varieert met de belasting. Absolute SEC, kWh en snijkracht vragen een passende actieve-vermogensmeting. Een aparte kWh-meter volstaat voor totaalverbruik over een venster.</dd></div>
-    </dl>
-    <p>Vergelijk meetopstellingen: <a href="bronnen.html#box-energie">Sensorbox</a> · <a href="bronnen.html#box-cnc-energie">Sensorbox + machinedata</a> · <a href="bronnen.html#box-cnc-operator-energie">Sensorbox + machinedata + operatorfeedback</a>.</p>
   </section>
 
   <section class="reading">

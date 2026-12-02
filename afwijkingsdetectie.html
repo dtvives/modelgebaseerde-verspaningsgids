@@ -39,6 +39,67 @@
   </section>
 
   <section class="reading">
+    <h2>Hoe aanpakken in de praktijk</h2>
+    <p>Koppel sensoren en CNC-data om afwijkingen aan de juiste programmafase te koppelen. Met één tijdelijk geplaatst meetkanaal kun je beginnen bij herhalend werk.</p>
+
+    <h3>1. Volgens het model</h3>
+    <p>De volledige opstelling combineert beschikbare signalen en modeluitkomsten tot een melding per kanaal.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Benodigd gegeven</th>
+          <th scope="col">Hoe meten of ophalen</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Gesynchroniseerde kanalen en modeluitkomsten</strong></td>
+          <td>Lever actief vermogen in W, acceleratie-RMS, AE-RMS of modeluitkomsten zoals R<sub>a</sub> en SI<sub>P</sub> met gelijke tijdstempels. De breukheuristiek signaleert vermogen onder 60% van het voortschrijdend gemiddelde zodra dat gemiddelde boven 300 W ligt en het kanaal is opgewarmd.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>1 Hz voor modelupdates, ruwe sensordata volgens meetband</td>
+          <td><strong>Niet-intrusief:</strong> hergebruik beschikbare signalen. <strong>Beperkt intrusief:</strong> montage van ontbrekende sensoren, afhankelijk van het kanaal.</td>
+        </tr>
+        <tr>
+          <td><strong>Programmafase, gereedschap-ID en cyclusgrenzen</strong></td>
+          <td>Lees die uit de CNC. Groepeer daarmee vergelijkbare bewerkingsfasen en gebruik een referentie per fase.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per faseovergang of cyclusgrens</td>
+          <td><strong>Niet-intrusief:</strong> Lees bestaande CNC-signalen uit.</td>
+        </tr>
+        <tr>
+          <td><strong>Opwarmvenster (30 samples) en incidentlabels</strong></td>
+          <td>Verzamel 30 geldige samples per kanaal voor de automatische statistiek (Welford en EWMA). Laat de operator normale overgangen en incidenten labelen.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>1 Hz tijdens opwarming, labels per gebeurtenis</td>
+          <td><strong>Niet-intrusief:</strong> Gebruik software en bestaande operatorregistratie.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>2. Praktische benadering</h3>
+    <p>Bij herhalende cycli volstaat één signaal om van het normale patroon afwijkende vensters te vinden. De oorzaak moet je nog toetsen.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Wat wil je benaderen?</th>
+          <th scope="col">Praktisch alternatief (proxy)</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Eenvoudige cyclusbewaking op één kanaal</strong></td>
+          <td>Meet fasestroom (A) met een opklikbare stroomtang of acceleratie-RMS met een magneetaccelerometer. Leid cyclusgrenzen af uit het patroon. Zonder actief vermogen in W werkt de breukheuristiek niet.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>1 Hz voor de bewaking, RMS per meetvenster</td>
+          <td><strong>Niet-intrusief:</strong> Tijdelijke montage zonder wijziging van de machine. Laat plaatsing in de elektrische kast uitvoeren door een bevoegd elektricien.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Vergelijk meetopstellingen: <a href="bronnen.html#box-afwijkingsdetectie">Sensorbox</a> · <a href="bronnen.html#box-cnc-afwijkingsdetectie">Sensorbox + machinedata</a> · <a href="bronnen.html#box-cnc-operator-afwijkingsdetectie">Sensorbox + machinedata + operatorfeedback</a>.</p>
+  </section>
+
+  <section class="reading">
     <h2>Hoe het model werkt (in het kort)</h2>
     <p>Actieve meetkanalen en modeluitkomsten → Welford-statistiek voor Z-scores, EWMA voor aanhoudende verschuivingen en sprongdetectie → score en melding per kanaal. Voorbeeldkanalen zijn actief vermogen, acceleratie-RMS, AE-RMS, voorspelde R<sub>a</sub> en slijtage-index.</p>
     <p>De breukheuristiek meldt mogelijke gereedschapsbreuk wanneer actief vermogen <strong>onder 60% van het voortschrijdende gemiddelde</strong> valt, nadat het kanaal is opgewarmd en het gemiddelde boven 300 W ligt. Controleer of de daling bij de programmafase past.</p>
@@ -54,15 +115,6 @@
   </div>
   <figure><canvas aria-label="Grafiek van het rekenvoorbeeld" role="img"></canvas><figcaption></figcaption></figure>
 </div>
-  </section>
-
-  <section class="reading">
-    <h2>Benodigde data en proxy’s</h2>
-    <dl class="sources">
-      <div><dt>Ideaal scenario</dt><dd>Lever kanalen op 1 Hz met gelijke tijdstempels. Gebruik een actieve-vermogensmeter voor de breukheuristiek en desgewenst acceleratie- of AE-kenmerken uit sneller bemonsterde vensters. Haal fase, tool en cyclusgrenzen uit CNC en label referentiecycli en incidenten met de operator.</dd></div>
-      <div><dt>Sensorbox of beperkte data</dt><dd>Met één stroom- of acceleratie-RMS-kanaal kun je bij herhalend werk statistische afwijkingen signaleren. Zonder CNC-koppeling moet je vensters uit het patroon of met operatorlabels afbakenen. De breukheuristiek uit vermogen vraagt een meting in W.</dd></div>
-    </dl>
-    <p>Vergelijk meetopstellingen: <a href="bronnen.html#box-afwijkingsdetectie">Sensorbox</a> · <a href="bronnen.html#box-cnc-afwijkingsdetectie">Sensorbox + machinedata</a> · <a href="bronnen.html#box-cnc-operator-afwijkingsdetectie">Sensorbox + machinedata + operatorfeedback</a>.</p>
   </section>
 
   <section class="reading">

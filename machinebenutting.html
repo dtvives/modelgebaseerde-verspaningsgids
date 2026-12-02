@@ -39,6 +39,73 @@
   </section>
 
   <section class="reading">
+    <h2>Hoe aanpakken in de praktijk</h2>
+    <p>Gebruik CNC- en vermogensdata voor een automatische tijdlijn. Met een stroommeting of dienstlogboek kun je starten zonder vaste installatie.</p>
+
+    <h3>1. Volgens het model</h3>
+    <p>De volledige opstelling onderscheidt machinetoestanden en levert gegevens voor beschikbaarheid, prestatie en kwaliteit.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Benodigd gegeven</th>
+          <th scope="col">Hoe meten of ophalen</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Actief vermogen P<sub>c</sub> en leegloop P<sub>c,0</sub> (W)</strong></td>
+          <td>Lees een gevalideerd CNC-signaal uit of gebruik een driefasenvermogens&shy;transducer. Bij draaiende spil onderscheidt P<sub>c</sub> &gt; 1,15 × P<sub>c,0</sub> snijden van luchtsnijden.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>1 Hz</td>
+          <td><strong>Niet-intrusief:</strong> CNC-uitlezing. <strong>Beperkt intrusief:</strong> installatie in de elektrische kast door een bevoegd elektricien.</td>
+        </tr>
+        <tr>
+          <td><strong>Werkelijk toerental en voeding</strong></td>
+          <td>Lees beide uit de CNC. Bij n ≤ 100 omw/min telt het model geen spiltijd. Vergelijk werkelijke met nominale voeding voor de voedingsratio.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>1 Hz</td>
+          <td><strong>Niet-intrusief:</strong> Lees bestaande CNC-signalen uit.</td>
+        </tr>
+        <tr>
+          <td><strong>Geplande tijd, ideale cyclustijd en goed/afkeur</strong></td>
+          <td>Gebruik productieplanning, werkvoorbereiding en kwaliteitsregistratie over dezelfde dienst of order.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per dienst of order</td>
+          <td><strong>Niet-intrusief:</strong> Combineer bestaande registraties.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>2. Praktische benadering</h3>
+    <p>Met alleen stroom kun je activiteit en snijtijd schatten. Voor OEE op dienstniveau kun je productiegegevens manueel verzamelen.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Wat wil je benaderen?</th>
+          <th scope="col">Praktisch alternatief (proxy)</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Activiteit en geschatte snijtijd</strong></td>
+          <td>Log fasestroom met opklikbare stroomtangen (A). Stel de drempel in op gelabelde cycli en controleer verwarring met hulpverbruik zoals koelpompen. De stroommeting levert geen voedingsratio.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>1 Hz</td>
+          <td><strong>Niet-intrusief:</strong> Tijdelijk en zonder aanpassing aan de bedrading. Laat plaatsing in de kast uitvoeren door een bevoegd elektricien.</td>
+        </tr>
+        <tr>
+          <td><strong>OEE op dienstniveau</strong></td>
+          <td>Noteer stilstand en oorzaken, gebruik de ideale cyclustijd en tel goede en afgekeurde stukken in een dienstlogboek. Je krijgt geen automatische tijdlijn per programmastap.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per dienst</td>
+          <td><strong>Niet-intrusief:</strong> Registreer de gegevens manueel.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Vergelijk meetopstellingen: <a href="bronnen.html#box-machinebenutting">Sensorbox</a> · <a href="bronnen.html#box-cnc-machinebenutting">Sensorbox + machinedata</a> · <a href="bronnen.html#box-cnc-operator-machinebenutting">Sensorbox + machinedata + operatorfeedback</a>.</p>
+  </section>
+
+  <section class="reading">
     <h2>Hoe het model werkt (in het kort)</h2>
     <p>Actief vermogen + toerental + productiegegevens → toestandstijden en OEE. Bij <strong>n &gt; 100 omw/min</strong> geldt een sample als snijden wanneer <strong>P<sub>c</sub> &gt; 1,15 × P<sub>c,0</sub></strong>. Op of onder die vermogensdrempel telt een draaiende spil als luchtsnijden. Bij n ≤ 100 telt ze als stilstaand voor deze indeling. OEE = beschikbaarheid × prestatie × kwaliteit.</p>
     <h3>Kalibratielus</h3>
@@ -57,15 +124,6 @@
   </div>
   <figure><canvas aria-label="Grafiek van het rekenvoorbeeld" role="img"></canvas><figcaption></figcaption></figure>
 </div>
-  </section>
-
-  <section class="reading">
-    <h2>Benodigde data en proxy’s</h2>
-    <dl class="sources">
-      <div><dt>Ideaal scenario</dt><dd>Log actief vermogen in W, een passende leegloopreferentie en werkelijk spiltoerental op 1 Hz. Haal programmafase en actuele voeding uit de CNC, nominale voeding of ideale cyclustijd uit CAM of werkvoorbereiding, geplande tijd en goed/totaal uit productie- en kwaliteitsregistratie.</dd></div>
-      <div><dt>Sensorbox of beperkte data</dt><dd>Een stroomtang kan na ijking activiteit en relatieve belasting tonen. In herhalende cycli kun je snijtijd benaderen, met kans op verwarring door hulpverbruik. De exacte verhouding tussen werkelijke en nominale voeding en volledige OEE vragen extra gegevens. De Python-terugval met alleen toerental telt een draaiende spil als snijdend en overschat daardoor mogelijk de snijtijd.</dd></div>
-    </dl>
-    <p>Vergelijk meetopstellingen: <a href="bronnen.html#box-machinebenutting">Sensorbox</a> · <a href="bronnen.html#box-cnc-machinebenutting">Sensorbox + machinedata</a> · <a href="bronnen.html#box-cnc-operator-machinebenutting">Sensorbox + machinedata + operatorfeedback</a>.</p>
   </section>
 
   <section class="reading">

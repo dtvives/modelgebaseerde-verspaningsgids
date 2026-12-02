@@ -39,6 +39,67 @@
   </section>
 
   <section class="reading">
+    <h2>Hoe aanpakken in de praktijk</h2>
+    <p>Bereken doorbuiging vooraf zonder live sensoren. Toets de kracht of de effectieve stijfheid met een aparte proef als de berekening dicht bij de tolerantie uitkomt.</p>
+
+    <h3>1. Volgens het model</h3>
+    <p>Het model combineert radiale kracht, gereedschapsgeometrie en stijfheid om de elastische verplaatsing te schatten.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Benodigd gegeven</th>
+          <th scope="col">Hoe meten of ophalen</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Radiale snijkracht F<sub>p</sub> (N)</strong></td>
+          <td>Schat met een gevalideerd krachtmodel uit K<sub>p</sub>/K<sub>c</sub> × F<sub>c</sub> en neem waar nodig de slijtagecorrectie mee. Toets met een afzonderlijke dynamometerproef.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per berekening of proef</td>
+          <td><strong>Niet-intrusief:</strong> rekenkundig. <strong>Beperkt intrusief:</strong> tijdelijke proefopstelling met dynamometer.</td>
+        </tr>
+        <tr>
+          <td><strong>Uitsteek L, kerndiameter d<sub>core</sub>, snijlengte en E-modulus</strong></td>
+          <td>Meet de geometrie aan het opgespannen gereedschap en haal de elasticiteitsmodulus uit de materiaalfiche voor bijvoorbeeld hardmetaal of HSS.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per gereedschapsopstelling</td>
+          <td><strong>Niet-intrusief:</strong> Meet bij stilstaande machine en raadpleeg de fiche.</td>
+        </tr>
+        <tr>
+          <td><strong>Machinestijfheid k<sub>stiffness</sub> en gemeten wandafwijking (µm)</strong></td>
+          <td>Meet het proefstuk manueel. Gebruik de maatmeting om de effectieve machinestijfheid via EMA te kalibreren.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per proefstuk</td>
+          <td><strong>Niet-intrusief:</strong> Meet het proefstuk buiten de machine.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>2. Praktische benadering</h3>
+    <p>Voor een eerste gereedschapskeuze kun je op basis van geometrie en referentiewaarden opties vergelijken.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Wat wil je benaderen?</th>
+          <th scope="col">Praktisch alternatief (proxy)</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Snelle risicoschatting</strong></td>
+          <td>Vergelijk L/D en de invloed van L³ met een referentiestijfheid en cataloguswaarde voor k<sub>c</sub>. Gebruik dit om opties te rangschikken. Stroom en trilling leveren op zichzelf geen radiale kracht.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per vergelijking</td>
+          <td><strong>Niet-intrusief:</strong> Rekenkundig, zonder live sensoren.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Vergelijk meetopstellingen: <a href="bronnen.html#box-doorbuiging">Sensorbox</a> · <a href="bronnen.html#box-cnc-doorbuiging">Sensorbox + machinedata</a> · <a href="bronnen.html#box-cnc-operator-doorbuiging">Sensorbox + machinedata + operatorfeedback</a>.</p>
+  </section>
+
+  <section class="reading">
     <h2>Hoe het model werkt (in het kort)</h2>
     <p>Radiale kracht F<sub>p</sub> + geometrie + stijfheid → Euler–Bernoulli-balkbuiging en elastisch meegeven van de machine → totale verplaatsing in µm. <strong>δ<sub>totaal</sub> ≈ F<sub>p</sub>L³/(3EI) + F<sub>p</sub>/k<sub>stiffness</sub></strong>. Een grote L/D-verhouding vergroot de gevoeligheid voor uitsteek.</p>
     <h3>Kalibratielus</h3>
@@ -53,15 +114,6 @@
   </div>
   <figure><canvas aria-label="Grafiek van het rekenvoorbeeld" role="img"></canvas><figcaption></figcaption></figure>
 </div>
-  </section>
-
-  <section class="reading">
-    <h2>Benodigde data en proxy’s</h2>
-    <dl class="sources">
-      <div><dt>Ideaal scenario</dt><dd>Gebruik een onderbouwde F<sub>p</sub> uit referentiesnijkracht en radiale krachtverhouding of uit een aparte dynamometerproef. Haal ingreep uit CAM en meet uitsteek en kerndiameter aan het gemonteerde gereedschap of gebruik de fiche. Voeg elasticiteitsmodulus en stijfheid van machine en houder toe. Er is geen live samplefrequentie.</dd></div>
-      <div><dt>Sensorbox of beperkte data</dt><dd>Met CAM, geometrie en onderbouwde referentiewaarden kun je zonder sensorbox scenario’s vergelijken. Gebruik een meetklok of maatcontrole voor toetsing. Stroom en trilling leveren op zichzelf geen radiale kracht.</dd></div>
-    </dl>
-    <p>Vergelijk meetopstellingen: <a href="bronnen.html#box-doorbuiging">Sensorbox</a> · <a href="bronnen.html#box-cnc-doorbuiging">Sensorbox + machinedata</a> · <a href="bronnen.html#box-cnc-operator-doorbuiging">Sensorbox + machinedata + operatorfeedback</a>.</p>
   </section>
 
   <section class="reading">

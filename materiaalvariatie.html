@@ -39,6 +39,73 @@
   </section>
 
   <section class="reading">
+    <h2>Hoe aanpakken in de praktijk</h2>
+    <p>Gebruik actief vermogen en procesdata voor een hardheidsindicatie. Voeg een gekoppelde AE-sensor toe voor verspaanbaarheid en inclusies. Zonder vaste installatie kun je starten met een batchvergelijking en steekproeven.</p>
+
+    <h3>1. Volgens het model</h3>
+    <p>Het model gebruikt kracht voor de hardheidsindicatie en structuurgebonden akoestische emissie (AE) voor een indicatie van verspaanbaarheid en mogelijke inclusies.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Benodigd gegeven</th>
+          <th scope="col">Hoe meten of ophalen</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Actief vermogen P<sub>c</sub> en P<sub>c,0</sub> (W) en snijsnelheid V<sub>c</sub></strong></td>
+          <td>Meet met een driefasenvermogens&shy;transducer of gevalideerd CNC-signaal en haal V<sub>c</sub> uit CNC en geometrie. Vergelijk F<sub>c,live</sub> met de verwachte kracht bij de geschatte slijtage VB.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>1 Hz voor actief vermogen, Vc bij dezelfde snedefase</td>
+          <td><strong>Niet-intrusief:</strong> CNC-uitlezing. <strong>Beperkt intrusief:</strong> installatie in de elektrische kast door een bevoegd elektricien.</td>
+        </tr>
+        <tr>
+          <td><strong>Structuurgebonden AE (hoogfrequente golfvorm, RMS en pieken)</strong></td>
+          <td>Koppel een piëzo-elektrische AE-sensor op de opspanning of het spilhuis. Stem acquisitie af op de meetband en bepaal AE-RMS en pieken per venster.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Hoogfrequent volgens de AE-meetband, RMS en pieken per venster</td>
+          <td><strong>Beperkt intrusief:</strong> Een vaste mechanische koppeling is nodig.</td>
+        </tr>
+        <tr>
+          <td><strong>Batch-ID, snijkanttoestand en vergelijkbare snedefase</strong></td>
+          <td>Koppel operator- of ERP-registratie van batch en snijkant aan de CNC-programmafase.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per batch, wissel of snedefase</td>
+          <td><strong>Niet-intrusief:</strong> Gebruik bestaande registratie en CNC-data.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>2. Praktische benadering</h3>
+    <p>Een tijdelijk stroom- of trillingssignaal kan een batchverschil aanwijzen. Voor de oorzaak heb je een afzonderlijke toets nodig.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Wat wil je benaderen?</th>
+          <th scope="col">Praktisch alternatief (proxy)</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Signaalvergelijking tussen batches</strong></td>
+          <td>Vergelijk fasestroom (A) of acceleratie-RMS tijdens dezelfde snedefase van manueel gelabelde batches. Een microfoon meet luchtgeluid en vervangt de structuurgebonden AE-sensor niet.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per snedefase, RMS per venster</td>
+          <td><strong>Niet-intrusief:</strong> Gebruik een tijdelijke magneetaccelerometer of stroomtang zonder wijziging van de bedrading. Laat plaatsing in de kast uitvoeren door een bevoegd elektricien.</td>
+        </tr>
+        <tr>
+          <td><strong>Hardheidsverschil toetsen</strong></td>
+          <td>Neem een steekproef met een mobiele hardheidsmeter of controleer het materiaalcertificaat tegen de batch-ID. Laat vermoedelijke inclusies apart onderzoeken.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per batch of steekproef</td>
+          <td><strong>Niet-intrusief:</strong> Controleer het materiaal buiten de machine.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Vergelijk meetopstellingen: <a href="bronnen.html#box-materiaalvariatie">Sensorbox</a> · <a href="bronnen.html#box-cnc-materiaalvariatie">Sensorbox + machinedata</a> · <a href="bronnen.html#box-cnc-operator-materiaalvariatie">Sensorbox + machinedata + operatorfeedback</a>.</p>
+  </section>
+
+  <section class="reading">
     <h2>Hoe het model werkt (in het kort)</h2>
     <p><strong>Hardheidsindicatie.</strong> Actief netto vermogen / snijsnelheid → F<sub>c,live</sub> in N → vergelijking met verwachte kracht bij de geschatte slijtage. Een relatieve krachtafwijking is een indicator. Bevestig hardheid met een hardheidsproef.</p>
     <p><strong>Verspaanbaarheid en inclusies.</strong> Structuurgebonden akoestische emissie (AE) → AE-RMS ten opzichte van een referentie en detectie van pieken in AE of kracht binnen dit detectiepad → indicatie van gewijzigd snijgedrag of mogelijke inclusie.</p>
@@ -52,15 +119,6 @@
   </div>
   <figure><canvas aria-label="Grafiek van het rekenvoorbeeld" role="img"></canvas><figcaption></figcaption></figure>
 </div>
-  </section>
-
-  <section class="reading">
-    <h2>Benodigde data en proxy’s</h2>
-    <dl class="sources">
-      <div><dt>Ideaal scenario</dt><dd>Meet P<sub>c</sub> en P<sub>c,0</sub> als actief vermogen in W, met vermogensupdates op 1 Hz. Haal werkelijke snijsnelheid uit CNC en geometrie of valideer kracht met een dynamometer. Gebruik voor AE een op de structuur gekoppelde hoogfrequente sensor met acquisitie afgestemd op zijn gekozen meetband. Stuur AE-RMS en pieken per meetvenster door. Log batch-ID, gereedschapstoestand en programmafase.</dd></div>
-      <div><dt>Sensorbox of beperkte data</dt><dd>Met stroom of trilling kun je een relatieve verandering tussen gelabelde, vergelijkbare sneden aanwijzen. Zonder actief vermogen en snijsnelheid ontbreekt de vermogensafgeleide snijkracht. Een gewone microfoon meet luchtgeluid en vervangt de structuurgebonden AE-sensor niet.</dd></div>
-    </dl>
-    <p>Vergelijk meetopstellingen: <a href="bronnen.html#box-materiaalvariatie">Sensorbox</a> · <a href="bronnen.html#box-cnc-materiaalvariatie">Sensorbox + machinedata</a> · <a href="bronnen.html#box-cnc-operator-materiaalvariatie">Sensorbox + machinedata + operatorfeedback</a>.</p>
   </section>
 
   <section class="reading">

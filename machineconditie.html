@@ -39,6 +39,67 @@
   </section>
 
   <section class="reading">
+    <h2>Hoe aanpakken in de praktijk</h2>
+    <p>Gebruik een vast gemonteerde accelerometer en werkelijk toerental voor lagerbewaking. Voor een conditietrend kun je starten met periodieke metingen op een vaste proefloop.</p>
+
+    <h3>1. Volgens het model</h3>
+    <p>Met de volledige meting volg je trillingssnelheid en vergelijk je spectrumpieken met verwachte lagerfrequenties.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Benodigd gegeven</th>
+          <th scope="col">Hoe meten of ophalen</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Breedbandige trillingsgolfvorm, a<sub>RMS</sub> en f<sub>dom</sub></strong></td>
+          <td>Plaats een gekalibreerde accelerometer op het spilhuis. Bereken lokaal acceleratie-RMS en de dominante frequentie met edge-FFT.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>kHz voor de golfvorm, FFT per venster</td>
+          <td><strong>Beperkt intrusief:</strong> Een vaste, herhaalbare montage op het spilhuis is nodig.</td>
+        </tr>
+        <tr>
+          <td><strong>Werkelijk spiltoerental en draaiuren</strong></td>
+          <td>Lees toerental uit de CNC of meet het met een tachometer voor de schatting van v<sub>RMS</sub> en de lagerfrequenties. Lees draaiuren uit de CNC of registreer ze in het onderhoudslogboek.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Toerental per meetvenster, draaiuren per proefloop</td>
+          <td><strong>Niet-intrusief:</strong> CNC-uitlezing, tijdelijke toerentalmeting of registratie.</td>
+        </tr>
+        <tr>
+          <td><strong>Exacte lagergeometrie</strong></td>
+          <td>Haal aantal rolelementen, kogel- en steekdiameter en contacthoek uit de lagerfiche. Herbereken BPFO en BPFI met de echte geometrie.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per lagertype</td>
+          <td><strong>Niet-intrusief:</strong> Raadpleeg de documentatie over het gemonteerde lager.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>2. Praktische benadering</h3>
+    <p>Zonder CNC-data of lagerfiche kun je een relatieve trend opbouwen bij dezelfde proefcondities.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Wat wil je benaderen?</th>
+          <th scope="col">Praktisch alternatief (proxy)</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Relatieve conditietrend</strong></td>
+          <td>Herhaal een onbelaste proefloop bij één vast toerental en meet met een verplaatsbare magneetaccelerometer op hetzelfde gemarkeerde punt. Een stijgende trend geeft aanleiding tot inspectie. Een lagerdiagnose vraagt meer gegevens.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Periodiek per proefloop</td>
+          <td><strong>Niet-intrusief:</strong> Tijdelijke meting met magneetvoet, zonder vaste montage.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Vergelijk meetopstellingen: <a href="bronnen.html#box-machineconditie">Sensorbox</a> · <a href="bronnen.html#box-cnc-machineconditie">Sensorbox + machinedata</a> · <a href="bronnen.html#box-cnc-operator-machineconditie">Sensorbox + machinedata + operatorfeedback</a>.</p>
+  </section>
+
+  <section class="reading">
     <h2>Hoe het model werkt (in het kort)</h2>
     <p>Acceleratie-RMS + spiltoerental → geschatte trillingssnelheid v<sub>RMS</sub> in mm/s → indicatieve ISO 10816-zones en een lineaire trend naar de ingestelde grens (RUL). De code benadert v<sub>RMS</sub> door acceleratie-RMS te delen door 2π × spilfrequentie en om te rekenen naar mm/s. Gebruik voor beoordeling een passende meetband en toets de toepasselijkheid van <a href="https://www.iso.org/standard/89922.html">ISO 20816-3</a> op je machine.</p>
     <p>Uit lagergeometrie en toerental volgen BPFO (buitenring) en BPFI (binnenring). De modelcode vergelijkt f<sub>dom</sub> met frequenties uit vaste standaardwaarden voor het lager. Bereken voor diagnose de frequenties opnieuw met de echte lagergeometrie, beoordeel het spectrum en bevestig een vermoeden met inspectie.</p>
@@ -52,15 +113,6 @@
   </div>
   <figure><canvas aria-label="Grafiek van het rekenvoorbeeld" role="img"></canvas><figcaption></figcaption></figure>
 </div>
-  </section>
-
-  <section class="reading">
-    <h2>Benodigde data en proxy’s</h2>
-    <dl class="sources">
-      <div><dt>Ideaal scenario</dt><dd>Meet met een gekalibreerde accelerometer op het spilhuis, in het kHz-bereik voor lagerbewaking. Verwerk de golfvorm aan de machine met een FFT en lever RMS en f<sub>dom</sub> aan. Gebruik echt toerental uit CNC of tachometer en haal aantal rolelementen, diameters en contacthoek uit de lagerfiche.</dd></div>
-      <div><dt>Sensorbox of beperkte data</dt><dd>Een accelerometer op een vast meetpunt kan zonder CNC-koppeling een relatieve trend tonen als je dezelfde proefloop herhaalt. Zonder werkelijke snelheid en exacte lagergeometrie blijft de lagerdiagnose onzeker.</dd></div>
-    </dl>
-    <p>Vergelijk meetopstellingen: <a href="bronnen.html#box-machineconditie">Sensorbox</a> · <a href="bronnen.html#box-cnc-machineconditie">Sensorbox + machinedata</a> · <a href="bronnen.html#box-cnc-operator-machineconditie">Sensorbox + machinedata + operatorfeedback</a>.</p>
   </section>
 
   <section class="reading">

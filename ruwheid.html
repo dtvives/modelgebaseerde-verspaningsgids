@@ -39,6 +39,73 @@
   </section>
 
   <section class="reading">
+    <h2>Hoe aanpakken in de praktijk</h2>
+    <p>Bereken de geometrische ruwheid met CAM-data. Voeg een ruwheidsmeting en, waar nodig, live slijtage- en trillingsdata toe om de schatting op je machine te toetsen.</p>
+
+    <h3>1. Volgens het model</h3>
+    <p>De volledige schatting corrigeert de geometrische basis voor materiaal, slijtage en trilling.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Benodigd gegeven</th>
+          <th scope="col">Hoe meten of ophalen</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Voeding f of f<sub>z</sub>, neusradius r<sub>ε</sub> of freesdiameter D</strong></td>
+          <td>Haal voeding uit CAM of CNC en de passende geometrie uit de gereedschapsfiche.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per bewerking of gereedschap</td>
+          <td><strong>Niet-intrusief:</strong> Lees bestaande gegevens uit.</td>
+        </tr>
+        <tr>
+          <td><strong>Live slijtage VB en trilling a<sub>RMS</sub></strong></td>
+          <td>Gebruik de VB-schatting uit het slijtagemodel voor C<sub>tool</sub>. Meet acceleratie-RMS met een accelerometer op het spilhuis voor C<sub>dyn</sub>.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Geen vaste sample rate, RMS per meetvenster</td>
+          <td><strong>Beperkt intrusief:</strong> Als je een accelerometer of andere ontbrekende meetsensor moet bijplaatsen.</td>
+        </tr>
+        <tr>
+          <td><strong>Gemeten ruwheid R<sub>a</sub> (µm)</strong></td>
+          <td>Meet een steekproef met een profilometer. Gebruik de handmatige meting om C<sub>mat</sub> via EMA bij te stellen.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per steekproef</td>
+          <td><strong>Niet-intrusief:</strong> Meet het afgewerkte stuk buiten de machine.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>2. Praktische benadering</h3>
+    <p>Met CAM en gereedschapsgegevens kun je een geometrische voorspelling maken. Een eenvoudige trillingsmeting kan helpen om veranderingen te signaleren.</p>
+    <table class="param-table">
+      <thead>
+        <tr>
+          <th scope="col">Wat wil je benaderen?</th>
+          <th scope="col">Praktisch alternatief (proxy)</th>
+          <th scope="col">Sample rate</th>
+          <th scope="col">Impact op bestaande machine</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Voorspelling vóór de snede</strong></td>
+          <td>Bereken de geometrische R<sub>a</sub> uit CAM-voeding en gereedschapsgeometrie. Laat slijtage- en trillingscorrecties buiten de berekening (C<sub>tool</sub> = 1 en C<sub>dyn</sub> = 1).</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>Per berekening</td>
+          <td><strong>Niet-intrusief:</strong> Gebruik bestaande CAM-gegevens zonder sensoren.</td>
+        </tr>
+        <tr>
+          <td><strong>Indicatie van plots veranderende ruwheid</strong></td>
+          <td>Volg acceleratie-RMS met een magneetaccelerometer. Een trillingstoename is een aanleiding voor een oppervlaktemeting en geeft op zichzelf geen R<sub>a</sub>.</td>
+          <td><span class="param-rate-label" aria-hidden="true">Sample rate</span>RMS per meetvenster</td>
+          <td><strong>Beperkt intrusief:</strong> Tijdelijke montage op het spilhuis.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Vergelijk meetopstellingen: <a href="bronnen.html#box-ruwheid">Sensorbox</a> · <a href="bronnen.html#box-cnc-ruwheid">Sensorbox + machinedata</a> · <a href="bronnen.html#box-cnc-operator-ruwheid">Sensorbox + machinedata + operatorfeedback</a>.</p>
+  </section>
+
+  <section class="reading">
     <h2>Hoe het model werkt (in het kort)</h2>
     <p>Voeding + gereedschapsgeometrie → geometrische basis → voorspelde R<sub>a</sub> na correctie voor materiaal C<sub>mat</sub>, slijtage C<sub>tool</sub> en trilling C<sub>dyn</sub>. <strong>R<sub>a</sub> = R<sub>a,geom</sub> × C<sub>mat</sub> × C<sub>tool</sub> × C<sub>dyn</sub></strong>.</p>
     <p>Controleer de eenheden bij koppeling aan de huidige Python-module. Bij een positieve neusradius levert de functie de geometrische waarde in mm, terwijl de modeluitvoer µm vermeldt. Het draaivoorbeeld hieronder rekent wel om naar µm.</p>
@@ -61,15 +128,6 @@
       <figcaption>Schematische doorsnede. De hoogte is uitvergroot. Verdubbel de voeding bij dezelfde radius en de ideale Ra wordt vier keer zo groot.</figcaption>
     </figure>
   </div>
-  </section>
-
-  <section class="reading">
-    <h2>Benodigde data en proxy’s</h2>
-    <dl class="sources">
-      <div><dt>Ideaal scenario</dt><dd>Haal voeding uit CAM of CNC en radius of diameter uit de gereedschapsfiche. Voor de correcties kun je VB meten of schatten en acceleratie-RMS in een afgesproken meetband toevoegen. De geometrische berekening en manuele kalibratie hebben geen vaste live samplefrequentie.</dd></div>
-      <div><dt>Sensorbox of beperkte data</dt><dd>Met CAM en geometrie bereken je de basiswaarde zonder sensorbox. Zonder accelerometer rekent het model met C<sub>dyn</sub> = 1. Een trillingsniveau kan helpen een verandering te onderzoeken. De werkelijke R<sub>a</sub> bepaal je met een oppervlaktemeting.</dd></div>
-    </dl>
-    <p>Vergelijk meetopstellingen: <a href="bronnen.html#box-ruwheid">Sensorbox</a> · <a href="bronnen.html#box-cnc-ruwheid">Sensorbox + machinedata</a> · <a href="bronnen.html#box-cnc-operator-ruwheid">Sensorbox + machinedata + operatorfeedback</a>.</p>
   </section>
 
   <section class="reading">
