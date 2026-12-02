@@ -23,7 +23,7 @@
 <thead><tr><th scope="col">Model</th><th scope="col">Box</th><th scope="col">CNC</th><th scope="col">Operator</th><th scope="col">Box + CNC</th><th scope="col">Box + operator</th><th scope="col">CNC + operator</th><th scope="col">Alle drie</th></tr></thead>
 <tbody>
 <tr>
-  <th scope="row"><a href="ruwheid.html">Geometrische oppervlakteruwheid</a></th>
+  <th scope="row"><a href="ruwheid.html">Oppervlakte&shy;ruwheid (R<sub>a</sub>)</a></th>
   <td class="input-missing"><details><summary>Geen Ra<small>Voeding en gereedschapsgeometrie ontbreken</small></summary><p>Voeding en gereedschapsgeometrie ontbreken.</p></details></td>
   <td><details><summary>Ideale Ra¹</summary><p>Gebruik voeding per omwenteling en neusradius bij draaien. Voor scherpe eindfrezen gebruik je voeding per tand en diameter.</p></details></td>
   <td><details><summary>Ideale Ra</summary><p>Geometrische Ra uit opgegeven voeding en radius of freesdiameter. Toets met ruwheidsmeter.</p></details></td>
@@ -63,7 +63,7 @@
   <td><details><summary>Detectie toetsen</summary><p>Snelle trilling en toerental koppelen aan snede en oppervlak. Een stabiliteitscurve vraagt ook modale gegevens.</p></details></td>
 </tr>
 <tr>
-  <th scope="row"><a href="machinebenutting.html">Benutting en OEE</a></th>
+  <th scope="row"><a href="machinebenutting.html">Machine&shy;benutting &amp; OEE</a></th>
   <td><details><summary>Activiteit schatten</summary><p>Tijd boven een ingeregelde activiteitsdrempel. Ook hulpverbruik kan de drempel overschrijden.</p></details></td>
   <td><details><summary>Tijd per toestand</summary><p>Tijd per gekende CNC-toestand. Volledige OEE als planning, prestatiereferentie en kwaliteitsgegevens ook gekoppeld zijn.</p></details></td>
   <td><details><summary>OEE uit logboek</summary><p>OEE achteraf uit dienstlog, stilstand, ideale cyclustijd en aantallen goed/totaal.</p></details></td>
@@ -103,7 +103,7 @@
   <td class="ideal"><details><summary><span aria-label="Voorkeur">✓</span> Batchverschil toetsen</summary><p>Vergelijk vermogensafgeleide snijkracht tussen batches en toets hardheid met een materiaalmeting. Gebruik structuurgebonden AE voor de aparte indicatie van verspaanbaarheid en inclusies.</p></details></td>
 </tr>
 <tr>
-  <th scope="row"><a href="afwijkingsdetectie.html">Afwijkende cycli</a></th>
+  <th scope="row"><a href="afwijkingsdetectie.html">Afwijkings&shy;detectie (Anomalieën)</a></th>
   <td><details><summary>Patroonafwijking</summary><p>Afwijkingen tegenover een eerder opgenomen referentie markeren. Cyclusgrenzen zijn geschat.</p></details></td>
   <td><details><summary>Afwijkende stap</summary><p>Programmaduur, voeding of belasting per programmastap vergelijken met eerdere runs.</p></details></td>
   <td><details><summary>Logboek nakijken</summary><p>Afwijkende stukken of cyclustijden terugvinden in een handmatig logboek.</p></details></td>
@@ -127,22 +127,22 @@
 <h3>1. Box</h3>
 <ul>
   <li id="box-machineconditie"><span class="model-status direct">Direct bruikbaar</span> <a href="machineconditie.html">Machineconditie</a> — Bij vaste sensormontage kun je veranderingen in trillingsniveau volgen. Vergelijk proeflopen bij dezelfde belasting.</li>
-  <li id="box-machinebenutting"><span class="model-status estimate">Schatting</span> <a href="machinebenutting.html">Benutting en OEE</a> — Uit de stroom schat je hoe lang de machine actief is. Hulpverbruik kan meetellen. Voor OEE ontbreken onder meer productieaantallen.</li>
+  <li id="box-machinebenutting"><span class="model-status estimate">Schatting</span> <a href="machinebenutting.html">Machine&shy;benutting &amp; OEE</a> — Uit de stroom schat je hoe lang de machine actief is. Hulpverbruik kan meetellen. Voor OEE ontbreken onder meer productieaantallen.</li>
   <li id="box-energie"><span class="model-status indicator">Alleen indicatie</span> <a href="energie.html">Energie en SEC</a> — Gebruik fasestroom voor een relatieve belastingstrend. Voor absolute kWh en SEC heb je extra meetgegevens nodig.</li>
-  <li id="box-afwijkingsdetectie"><span class="model-status indicator">Alleen indicatie</span> <a href="afwijkingsdetectie.html">Afwijkende cycli</a> — Bij herhalend werk kun je een afwijkend stroom- of trillingspatroon herkennen. De box moet de cyclusgrenzen zelf schatten.</li>
+  <li id="box-afwijkingsdetectie"><span class="model-status indicator">Alleen indicatie</span> <a href="afwijkingsdetectie.html">Afwijkings&shy;detectie (Anomalieën)</a> — Bij herhalend werk kun je een afwijkend stroom- of trillingspatroon herkennen. De box moet de cyclusgrenzen zelf schatten.</li>
   <li id="box-chatter"><span class="model-status indicator">Alleen indicatie</span> <a href="chatter.html">Chatter</a> — Een snelle trillingsopname kan verdachte frequentiepieken tonen. Een gemiddeld trillingsniveau volstaat daarvoor niet.</li>
   <li id="box-slijtage"><span class="model-status indicator">Alleen indicatie</span> <a href="slijtage.html">Gereedschapsslijtage</a> — Bij dezelfde snede kan oplopende stroom op slijtage wijzen. De slijtage van de snijkant blijft onbekend.</li>
   <li id="box-materiaalvariatie"><span class="model-status indicator">Alleen indicatie</span> <a href="materiaalvariatie.html">Materiaalvariatie</a> — Je kunt een verandering in snijgedrag zien. Zonder batchgegevens kun je die niet aan het materiaal toeschrijven.</li>
-  <li id="box-ruwheid"><span class="model-status missing">Niet mogelijk</span> <a href="ruwheid.html">Geometrische oppervlakteruwheid</a> — Voeg voeding en gereedschapsgeometrie uit CAM of manuele invoer toe om de geometrische Ra te berekenen.</li>
+  <li id="box-ruwheid"><span class="model-status missing">Niet mogelijk</span> <a href="ruwheid.html">Oppervlakte&shy;ruwheid (R<sub>a</sub>)</a> — Voeg voeding en gereedschapsgeometrie uit CAM of manuele invoer toe om de geometrische Ra te berekenen.</li>
   <li id="box-doorbuiging"><span class="model-status missing">Niet mogelijk</span> <a href="doorbuiging.html">Doorbuiging</a> — Trilling en stroom leveren geen radiale kracht of gereedschapsgeometrie. Een doorbuiging in µm is hiermee niet te bepalen.</li>
 </ul>
 <h3>2. Box + machinedata</h3>
 <ul>
-  <li id="box-cnc-machinebenutting"><span class="model-status direct">Direct bruikbaar</span> <a href="machinebenutting.html">Benutting en OEE</a> — Met CNC-toestanden en cyclusgrenzen tel je draai- en stilstandtijd. De stroom helpt snijtijd te schatten. Volledige OEE vraagt ook planning, ideale cyclustijd en goede aantallen.</li>
-  <li id="box-cnc-afwijkingsdetectie"><span class="model-status direct">Direct bruikbaar</span> <a href="afwijkingsdetectie.html">Afwijkende cycli</a> — Gebruik de programmastap als startpunt. Vergelijk stroom en trilling telkens tijdens dezelfde snede.</li>
+  <li id="box-cnc-machinebenutting"><span class="model-status direct">Direct bruikbaar</span> <a href="machinebenutting.html">Machine&shy;benutting &amp; OEE</a> — Met CNC-toestanden en cyclusgrenzen tel je draai- en stilstandtijd. De stroom helpt snijtijd te schatten. Volledige OEE vraagt ook planning, ideale cyclustijd en goede aantallen.</li>
+  <li id="box-cnc-afwijkingsdetectie"><span class="model-status direct">Direct bruikbaar</span> <a href="afwijkingsdetectie.html">Afwijkings&shy;detectie (Anomalieën)</a> — Gebruik de programmastap als startpunt. Vergelijk stroom en trilling telkens tijdens dezelfde snede.</li>
   <li id="box-cnc-machineconditie"><span class="model-status direct">Direct bruikbaar</span> <a href="machineconditie.html">Machineconditie</a> — Vergelijk trilling bij hetzelfde toerental en dezelfde belasting. Zo kun je per bedrijfstoestand een alarm instellen.</li>
   <li id="box-cnc-energie"><span class="model-status direct">Direct bruikbaar</span> <a href="energie.html">Energie en SEC</a> — Bereken SEC met actief vermogen, leegloopvermogen en materiaalafname. Voor kWh per cyclus volstaan actief vermogen of tellerstanden en cyclusgrenzen.</li>
-  <li id="box-cnc-ruwheid"><span class="model-status estimate">Schatting</span> <a href="ruwheid.html">Geometrische oppervlakteruwheid</a> — Bereken de geometrische Ra met CNC-voeding en de actuele radius of freesdiameter. De werkelijke Ra vraagt een oppervlaktemeting.</li>
+  <li id="box-cnc-ruwheid"><span class="model-status estimate">Schatting</span> <a href="ruwheid.html">Oppervlakte&shy;ruwheid (R<sub>a</sub>)</a> — Bereken de geometrische Ra met CNC-voeding en de actuele radius of freesdiameter. De werkelijke Ra vraagt een oppervlaktemeting.</li>
   <li id="box-cnc-chatter"><span class="model-status indicator">Alleen indicatie</span> <a href="chatter.html">Chatter</a> — Koppel een snelle trillingsopname aan het toerental. Bij frezen helpt het tandenaantal om tandpassage te onderscheiden van een verdachte piek.</li>
   <li id="box-cnc-slijtage"><span class="model-status indicator">Alleen indicatie</span> <a href="slijtage.html">Gereedschapsslijtage</a> — Volg snijtijd en belasting per gereedschap. Voor een trend per snijkant moet de CNC ook snijkantwissels registreren. Slijtage schatten vraagt kalibratie.</li>
   <li id="box-cnc-materiaalvariatie"><span class="model-status indicator">Alleen indicatie</span> <a href="materiaalvariatie.html">Materiaalvariatie</a> — Vergelijk belasting en trilling tijdens dezelfde snede. Voor een vergelijking per batch heb je ook batch-ID en de toestand van de snijkant nodig.</li>
@@ -150,15 +150,38 @@
 </ul>
 <h3>3. Box + machinedata + operatorfeedback</h3>
 <ul>
-  <li id="box-cnc-operator-machinebenutting"><span class="model-status direct">Direct bruikbaar</span> <a href="machinebenutting.html">Benutting en OEE</a> — De CNC levert toestandstijden. Met geplande productietijd, ideale cyclustijd en aantallen goed en afgekeurd kan de operator de OEE vervolledigen.</li>
-  <li id="box-cnc-operator-afwijkingsdetectie"><span class="model-status direct">Direct bruikbaar</span> <a href="afwijkingsdetectie.html">Afwijkende cycli</a> — De box signaleert een afwijking per programmastap. De operator geeft aan of het om een incident of een normale overgang ging.</li>
+  <li id="box-cnc-operator-machinebenutting"><span class="model-status direct">Direct bruikbaar</span> <a href="machinebenutting.html">Machine&shy;benutting &amp; OEE</a> — De CNC levert toestandstijden. Met geplande productietijd, ideale cyclustijd en aantallen goed en afgekeurd kan de operator de OEE vervolledigen.</li>
+  <li id="box-cnc-operator-afwijkingsdetectie"><span class="model-status direct">Direct bruikbaar</span> <a href="afwijkingsdetectie.html">Afwijkings&shy;detectie (Anomalieën)</a> — De box signaleert een afwijking per programmastap. De operator geeft aan of het om een incident of een normale overgang ging.</li>
   <li id="box-cnc-operator-machineconditie"><span class="model-status direct">Direct bruikbaar</span> <a href="machineconditie.html">Machineconditie</a> — Volg trilling bij gelijk toerental en gelijke belasting. Koppel een alarm aan wat de operator bij inspectie aantreft.</li>
   <li id="box-cnc-operator-energie"><span class="model-status direct">Direct bruikbaar</span> <a href="energie.html">Energie en SEC</a> — Gebruik CNC-energie of laat de operator een kWh-meter aflezen. Deel het verschil in kWh door het bevestigde aantal goede stukken uit dezelfde periode.</li>
-  <li id="box-cnc-operator-ruwheid"><span class="model-status estimate">Schatting</span> <a href="ruwheid.html">Geometrische oppervlakteruwheid</a> — Gebruik voeding en gereedschapsgeometrie. Laat de operator enkele stukken nameten, bepaal de correctiefactor en toets die op nieuwe stukken.</li>
+  <li id="box-cnc-operator-ruwheid"><span class="model-status estimate">Schatting</span> <a href="ruwheid.html">Oppervlakte&shy;ruwheid (R<sub>a</sub>)</a> — Gebruik voeding en gereedschapsgeometrie. Laat de operator enkele stukken nameten, bepaal de correctiefactor en toets die op nieuwe stukken.</li>
   <li id="box-cnc-operator-chatter"><span class="model-status direct">Direct bruikbaar</span> <a href="chatter.html">Chatter</a> — Koppel snelle trillingsopnames aan toerental en snede. Laat de operator verdachte én rustige sneden beoordelen op chattersporen.</li>
   <li id="box-cnc-operator-slijtage"><span class="model-status estimate">Schatting</span> <a href="slijtage.html">Gereedschapsslijtage</a> — Registreer snijkantwissels en meet de slijtage bij inspectie. Daarmee kun je het verband met belasting en snijtijd ijken en op andere snijkanten toetsen.</li>
   <li id="box-cnc-operator-materiaalvariatie"><span class="model-status direct">Direct bruikbaar</span> <a href="materiaalvariatie.html">Materiaalvariatie</a> — Laat de operator batch en snijkant registreren. Vergelijk dezelfde snede tussen batches en toets een vermoed materiaalverschil met een materiaalmeting.</li>
   <li id="box-cnc-operator-doorbuiging"><span class="model-status estimate">Schatting</span> <a href="doorbuiging.html">Doorbuiging</a> — Combineer kracht, uitsteek, geometrie en stijfheid. Toets de voorspelling met een maatmeting. Ook met operatorfeedback blijft een geschikte krachtbron of een getoetst krachtmodel nodig.</li>
 </ul>
 </section>
-</main></body></html>
+</main>
+<footer class="wrap project-footer">
+  <div>
+    <p>COOCK+ · 4.0 Maturiteitsversnelling</p>
+    <div class="project-logos">
+      <a href="https://www.vives.be/nl/onderzoek/mechatronics-predictive-ai-digital-shift/40-maturiteitsversnelling">
+        <img src="assets/vives.png" alt="Hogeschool VIVES" width="160" height="90" loading="lazy">
+      </a>
+      <a href="https://www.sirris.be/en">
+        <img src="assets/sirris.svg" alt="Sirris" width="140" height="27" loading="lazy">
+      </a>
+    </div>
+  </div>
+  <div>
+    <p>Met steun van</p>
+    <div class="project-logos">
+      <a href="https://www.vlaio.be/nl">
+        <img src="assets/vlaio.png" alt="VLAIO" width="144" height="56" loading="lazy">
+      </a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
